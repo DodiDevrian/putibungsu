@@ -1,0 +1,8 @@
+.git
+.gitignore
+.dockerignore
+.vscode
+.idea
+.gemini
+docker-compose.yml
+*.log

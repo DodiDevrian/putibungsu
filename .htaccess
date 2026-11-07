@@ -2,7 +2,6 @@ DirectoryIndex index.php index.html
 
 <IfModule mod_rewrite.c>
   RewriteEngine On
-  RewriteBase /putibungsu/
 
   # Allow direct access to assets and files
   RewriteCond %{REQUEST_FILENAME} !-f
