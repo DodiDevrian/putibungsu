@@ -1,0 +1,119 @@
+<!DOCTYPE html><html lang="id" style=""><head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1.0" name="viewport">
+<title>Jadwal Praktik Dokter</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<style data-purpose="custom-utilities">
+    /* Custom styles for specific design elements not easily achieved with standard Tailwind classes */
+    .bg-custom-purple-dark {
+      background-color: #7b55a6;
+    }
+    .bg-custom-purple-light {
+      background-color: #c9c0eb;
+    }
+    .text-custom-purple-dark {
+      color: #3b2c68;
+    }
+    .border-custom-yellow {
+      border-color: #eab308;
+    }
+    .bg-custom-beige {
+      background-color: #f7e9e3;
+    }
+    
+    /* Diagonal background cut for the top section */
+    .clip-diagonal {
+      clip-path: polygon(0 0, 100% 0, 100% 100%, 0 calc(100% - 100px));
+    }
+  </style>
+</head>
+<body class="bg-gray-100 min-h-screen flex items-center justify-center p-4 md:p-8 font-sans">
+<!-- BEGIN: MainCard -->
+<main class="relative w-full max-w-[1200px] bg-white rounded-xl shadow-2xl overflow-hidden aspect-[16/9] flex flex-col">
+<!-- Background Design Elements -->
+<div class="absolute inset-0 pointer-events-none overflow-hidden z-0">
+<!-- Top Left Purple Triangle -->
+<div class="absolute top-0 left-0 w-1/3 h-1/2 bg-custom-purple-light transform -skew-x-[30deg] origin-top-left -ml-20"></div>
+<!-- Top Right Purple Stripes -->
+<div class="absolute top-0 right-0 w-1/4 h-1/3 bg-custom-purple-light transform skew-x-[30deg] origin-top-right -mr-10 opacity-50"></div>
+<!-- Bottom Left Dots -->
+<div class="absolute bottom-10 left-10 text-white opacity-50 flex gap-2">
+<div class="w-2 h-2 rounded-full bg-white"></div>
+<div class="w-2 h-2 rounded-full bg-white"></div>
+<div class="w-2 h-2 rounded-full bg-white"></div>
+<div class="w-2 h-2 rounded-full bg-white"></div>
+</div>
+<!-- Bottom Right Dots -->
+<div class="absolute bottom-10 right-10 text-white opacity-50 flex gap-2">
+<div class="w-2 h-2 rounded-full bg-white"></div>
+<div class="w-2 h-2 rounded-full bg-white"></div>
+<div class="w-2 h-2 rounded-full bg-white"></div>
+<div class="w-2 h-2 rounded-full bg-white"></div>
+</div>
+</div>
+<!-- BEGIN: HeaderSection -->
+<header class="relative z-10 flex-none h-1/3 flex flex-col items-end justify-center pr-12 lg:pr-24 pt-8">
+<div class="text-right">
+<h1 class="text-4xl lg:text-5xl font-serif font-bold text-black mb-2">dr. Ali Irsal, Sp.OG (K)</h1>
+<!-- Decorative Line -->
+<div class="flex justify-end gap-1 mb-3">
+<div class="h-1 bg-black w-1/6"></div>
+<div class="h-1 bg-black w-1/6"></div>
+<div class="h-1 bg-black w-1/6"></div>
+<div class="h-1 bg-black w-1/6"></div>
+<div class="h-1 bg-black w-1/6"></div>
+<div class="h-1 bg-black w-1/6"></div>
+</div>
+<h2 class="text-2xl lg:text-3xl font-serif font-semibold text-black tracking-wide">Spesialis Kebidanan &amp; Kandungan</h2>
+</div>
+</header>
+<!-- END: HeaderSection -->
+<!-- BEGIN: ContentSection -->
+<section class="relative z-10 flex-grow bg-custom-purple-dark flex items-center justify-between px-8 lg:px-20 mt-8">
+<!-- Decorative bottom light purple area -->
+<div class="absolute bottom-0 left-0 w-full h-1/4 bg-custom-purple-light z-[-1]"></div>
+<!-- Left Side: Schedule Box -->
+<div class="bg-custom-beige rounded-lg shadow-lg p-6 lg:p-8 flex flex-row items-center gap-6 lg:gap-10 border border-gray-200"><!-- Schedule Column 1 -->
+<div class="text-center flex flex-col items-center justify-center flex-1">
+  <h3 class="text-lg lg:text-xl font-bold text-custom-purple-dark mb-2">Senin, Rabu,<br>Jumat &amp; Sabtu</h3>
+  <p class="text-md lg:text-lg font-bold text-custom-purple-dark">11.00 - 14.00</p>
+</div>
+<!-- Divider -->
+<div class="w-0.5 h-16 bg-custom-purple-dark opacity-30"></div>
+<!-- Schedule Column 2 -->
+<div class="text-center flex flex-col items-center justify-center flex-1">
+  <h3 class="text-lg lg:text-xl font-bold text-custom-purple-dark mb-2">Selasa &amp; Kamis</h3>
+  <p class="text-md lg:text-lg font-bold text-custom-purple-dark">11.00 - 14.00</p>
+  <p class="text-md lg:text-lg font-bold text-custom-purple-dark">15.00 - 17.00</p>
+</div>
+<!-- Divider -->
+<div class="w-0.5 h-16 bg-custom-purple-dark opacity-30"></div>
+<!-- Schedule Column 3 -->
+<div class="text-center flex flex-col items-center justify-center flex-1">
+  <h3 class="text-lg lg:text-xl font-bold text-custom-purple-dark mb-2 uppercase">Promil</h3>
+  <p class="text-md lg:text-lg font-bold text-custom-purple-dark">Senin - Sabtu</p>
+</div></div>
+<!-- Right Side: Doctor Image -->
+<div class="relative flex-shrink-0 -mt-24 lg:-mt-32 mr-8 lg:mr-24 z-20">
+<!-- Outer Yellow Ring Decoration -->
+<div class="absolute -top-10 -right-10 w-full h-full border-[16px] border-custom-yellow rounded-full z-[-1]"></div>
+<!-- Small yellow ring decoration left -->
+
+<!-- Image Container with borders -->
+<div class="w-64 h-64 lg:w-[350px] lg:h-[350px] rounded-full p-4 bg-white shadow-xl relative z-10 border-[6px] border-gray-100">
+<div class="w-full h-full rounded-full overflow-hidden border-4 border-indigo-400 bg-custom-purple-light flex justify-center">
+<img alt="dr. Ali Irsal" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuASciFIL3UzcaTuk6y0HOMT9cSzUZ7r5wOj-i0blSVeD7KiI-7pyUy8oh-OBw6yQcGULodRHZ8XZnZF8RmuR5Z62C5GP3xiD20qoECylUrkkuLqgIkQSBDzB5vlrAcwxL7f0z3KSxpVqV2U2oefeK8NtdGXnOf38nkfvLnXXQuyoAmh6_Rxg8BAGbpAljLC_ee0v59HbdA3uhCoKIaaCjgorrqCqH0YbnjkezFvtNsSfdoeiN6V9rsopIZ0xNzzuj-5oA">
+</div>
+</div>
+</div>
+</section>
+<!-- END: ContentSection -->
+<!-- Placeholder for potential logo or extra info bottom left -->
+<div class="absolute bottom-8 left-12 w-32 h-10 bg-white rounded-full z-20 opacity-90 shadow-md"></div>
+</main>
+<!-- END: MainCard -->
+
+
+
+
+</body></html>

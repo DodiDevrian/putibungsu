@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description"
+    content="RSIA PUTI BUNGSU - Rumah Sakit Ibu dan Anak terpercaya di Padang dengan pelayanan medis profesional, ramah, dan fasilitas modern.">
+  <meta name="keywords"
+    content="RSIA Puti Bungsu, Rumah Sakit Ibu dan Anak, Dokter Spesialis Kandungan, Spesialis Anak, USG 4D, Baby Spa, Prenatal Yoga">
+  <meta name="author" content="RSIA PUTI BUNGSU">
+
+  <!-- Open Graph Meta -->
+  <meta property="og:title" content="RSIA PUTI BUNGSU - Pelayanan Terbaik untuk Ibu dan Buah Hati Anda">
+  <meta property="og:description"
+    content="Website Resmi RSIA PUTI BUNGSU. Layanan kesehatan ibu hamil, anak, USG 4D, Baby Spa, dan IGD 24 Jam.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="assets/images/hero_mother_baby.png">
+
+  <title>Beranda - RSIA PUTI BUNGSU</title>
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="assets/logo/favicon.png">
+  <link rel="apple-touch-icon" href="assets/logo/favicon.png">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap"
+    rel="stylesheet">
+
+  <!-- Bootstrap 5 CSS & Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet">
+
+  <!-- Swiper.js CSS -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@10/swiper-bundle.min.css" />
+
+  <!-- Animate.css -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css" />
+
+  <!-- Custom Design System CSS -->
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+
+<body>
+
+  <!-- Top Emergency Bar (Scrolls away naturally when scrolling) -->
+  <div class="top-bar d-none d-md-block">
+    <div class="container d-flex justify-content-between align-items-center">
+      <div class="d-flex align-items-center gap-4">
+        <span><i class="bi bi-clock me-1 text-warning"></i> Layanan IGD & Ambulans 24 Jam</span>
+        <a href="tel:0751123456"><i class="bi bi-telephone-fill me-1 text-accent"></i> Emergency: (0751) 123456</a>
+      </div>
+      <div class="d-flex align-items-center gap-3">
+        <a href="tentang-kami.html"><i class="bi bi-geo-alt-fill me-1"></i> Padang, Sumatera Barat</a>
+        <a href="https://wa.me/6281234567890" target="_blank" class="badge bg-success text-white px-2 py-1"><i
+            class="bi bi-whatsapp me-1"></i> Chat WA</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main Navigation Menu (Fixes to top:0 when scrolled past top-bar) -->
+  <header>
+    <nav class="navbar navbar-expand-lg navbar-custom" id="mainNavbar">
+      <div class="container">
+        <a class="navbar-brand navbar-brand-logo" href="index.html">
+          <img src="assets/logo/logo.png" alt="Logo RSIA PUTI BUNGSU" class="brand-logo-img">
+        </a>
+
+        <button class="navbar-toggler border-0 shadow-none" type="button" data-bs-toggle="collapse"
+          data-bs-target="#navbarContent" aria-controls="navbarContent" aria-expanded="false"
+          aria-label="Toggle navigation">
+          <i class="bi bi-list fs-1 text-primary-dark"></i>
+        </button>
+
+        <div class="collapse navbar-collapse" id="navbarContent">
+          <ul class="navbar-menu navbar-nav ms-auto mb-2 mb-lg-0 align-items-lg-center gap-lg-1">
+            <li class="nav-item">
+              <a class="nav-link nav-link-custom active" href="index.html">Beranda</a>
+            </li>
+
+            <li class="nav-item dropdown">
+              <a class="nav-link nav-link-custom dropdown-toggle" href="fasilitas.html" id="fasilitasDropdown"
+                role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                Fasilitas & Pelayanan
+              </a>
+              <ul class="dropdown-menu border-0 shadow-lg rounded-3 p-2 mt-2" aria-labelledby="fasilitasDropdown">
+                <li><a class="dropdown-item py-2 rounded-2 fw-semibold" href="fasilitas.html#layanan-unggulan"><i
+                      class="bi bi-star-fill me-2 text-warning"></i> Layanan Unggulan</a></li>
+                <li><a class="dropdown-item py-2 rounded-2 fw-semibold" href="fasilitas.html#rawat-jalan"><i
+                      class="bi bi-clipboard-pulse me-2 text-primary"></i> Rawat Jalan (Poli)</a></li>
+                <li><a class="dropdown-item py-2 rounded-2 fw-semibold" href="fasilitas.html#rawat-inap"><i
+                      class="bi bi-hospital me-2 text-primary"></i> Rawat Inap</a></li>
+                <li><a class="dropdown-item py-2 rounded-2 fw-semibold text-danger"
+                    href="fasilitas.html#layanan-24jam"><i class="bi bi-ambulance me-2"></i> Layanan 24 Jam</a></li>
+              </ul>
+            </li>
+
+            <li class="nav-item">
+              <a class="nav-link nav-link-custom" href="jadwal-dokter.html">Jadwal Dokter</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link nav-link-custom" href="alur-pendaftaran.html">Alur Pendaftaran</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link nav-link-custom" href="dokumentasi.html">Dokumentasi</a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link nav-link-custom" href="tentang-kami.html">Tentang Kami</a>
+            </li>
+          </ul>
+
+          <div class="ms-lg-3 mt-3 mt-lg-0 d-flex gap-2">
+            <button class="btn btn-primary-custom" data-bs-toggle="modal" data-bs-target="#modalRegistration">
+              <i class="bi bi-calendar-check-fill"></i> Buat Janji Dokter
+            </button>
+          </div>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <!-- HERO SECTION -->
+    <section class="hero-section">
+      <div class="container">
+        <div class="row align-items-center gy-5">
+          <div class="col-lg-6">
+            <div class="badge-custom mb-3">
+              <i class="bi bi-shield-check text-primary"></i> Rumah Sakit Ibu & Anak Terpercaya
+            </div>
+            <h1 class="hero-title">
+              Pelayanan Terbaik untuk <span>Ibu & Buah Hati</span> Anda
+            </h1>
+            <p class="hero-subtitle">
+              RSIA PUTI BUNGSU menghadirkan pelayanan medis profesional, hangat, dan ramah keluarga. Didukung oleh
+              dokter spesialis kandungan dan anak berpengalaman serta fasilitas medis modern.
+            </p>
+
+            <div class="d-flex flex-wrap gap-3 mb-4">
+              <button class="btn btn-primary-custom btn-lg fs-6" data-bs-toggle="modal"
+                data-bs-target="#modalRegistration">
+                <i class="bi bi-calendar-check-fill"></i> Daftar Sekarang
+              </button>
+              <a href="fasilitas.html" class="btn btn-secondary-custom btn-lg fs-6">
+                <i class="bi bi-grid-fill"></i> Lihat Layanan
+              </a>
+            </div>
+
+            <div class="row g-3 pt-3 border-top border-light-subtle">
+              <div class="col-4">
+                <div class="fw-bold fs-4 text-primary-dark">24/7</div>
+                <div class="small text-muted fw-semibold">IGD & Persalinan</div>
+              </div>
+              <div class="col-4">
+                <div class="fw-bold fs-4 text-primary-dark">15+</div>
+                <div class="small text-muted fw-semibold">Dokter Spesialis</div>
+              </div>
+              <div class="col-4">
+                <div class="fw-bold fs-4 text-primary-dark">99%</div>
+                <div class="small text-muted fw-semibold">Pasien Puas</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-lg-6">
+            <div class="hero-image-wrapper ms-lg-4">
+              <div class="hero-image-card">
+                <img src="assets/images/hero_mother_baby.png" alt="Ibu dan Buah Hati RSIA Puti Bungsu" loading="lazy">
+              </div>
+
+              <div class="hero-floating-card">
+                <div class="hero-floating-icon">
+                  <i class="bi bi-heart-pulse-fill"></i>
+                </div>
+                <div>
+                  <div class="fw-bold text-primary-dark">Pelayanan Ramah</div>
+                  <div class="small text-muted">Kenyamanan keluarga adalah prioritas utama kami.</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- LAYANAN UNGGULAN HIGHLIGHT -->
+    <section class="py-5 bg-white">
+      <div class="container py-4">
+        <div class="section-header">
+          <span class="badge-custom"><i class="bi bi-star-fill"></i> Layanan Modern</span>
+          <h2 class="section-title">Layanan Unggulan RSIA Puti Bungsu</h2>
+          <p class="section-subtitle">Pelayanan medis berteknologi mutakhir untuk ibu hamil, bayi, dan anak.</p>
+        </div>
+
+        <div class="row g-4">
+          <div class="col-md-4">
+            <div class="custom-card">
+              <div class="card-img-wrapper">
+                <img src="assets/images/service_usg4d.png" alt="USG 4D Real-Time">
+              </div>
+              <div class="card-body-custom">
+                <div class="card-tag">Teknologi HD</div>
+                <h4 class="fw-bold mb-2">USG 4D Real-Time</h4>
+                <p class="text-muted small">Pemeriksaan ultrasonografi 4D jernih untuk melihat senyum dan gerakan janin
+                  secara nyata.</p>
+                <a href="fasilitas.html#layanan-unggulan"
+                  class="btn btn-outline-custom btn-sm w-100 mt-auto">Selengkapnya</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-md-4">
+            <div class="custom-card">
+              <div class="card-img-wrapper">
+                <img src="assets/images/service_babyspa.png" alt="Baby Spa & Hydrotherapy">
+              </div>
+              <div class="card-body-custom">
+                <div class="card-tag">Relaksasi Bayi</div>
+                <h4 class="fw-bold mb-2">Baby Spa & Hydrotherapy</h4>
+                <p class="text-muted small">Sensasi berenang dan pijat sehat bayi untuk mendukung tumbuh kembang dan
+                  tidur nyenyak.</p>
+                <a href="fasilitas.html#layanan-unggulan"
+                  class="btn btn-outline-custom btn-sm w-100 mt-auto">Selengkapnya</a>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-md-4">
+            <div class="custom-card">
+              <div class="card-img-wrapper">
+                <img src="assets/images/service_prenatal_yoga.png" alt="Prenatal Yoga & Senam Hamil">
+              </div>
+              <div class="card-body-custom">
+                <div class="card-tag">Wellness Ibu</div>
+                <h4 class="fw-bold mb-2">Prenatal Yoga & Senam Hamil</h4>
+                <p class="text-muted small">Olahraga prenatal terbimbing untuk kelancaran persalinan dan kesehatan
+                  kehamilan.</p>
+                <a href="fasilitas.html#layanan-unggulan"
+                  class="btn btn-outline-custom btn-sm w-100 mt-auto">Selengkapnya</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="text-center mt-5">
+          <a href="fasilitas.html" class="btn btn-primary-custom">Lihat Seluruh Fasilitas & Pelayanan <i
+              class="bi bi-arrow-right"></i></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- DOKTER HIGHLIGHT -->
+    <section class="py-5">
+      <div class="container py-4">
+        <div class="section-header">
+          <span class="badge-custom"><i class="bi bi-person-badge-fill"></i> Tim Medis</span>
+          <h2 class="section-title">Dokter Spesialis Kami</h2>
+          <p class="section-subtitle">Didukung oleh tim dokter kandungan dan spesialis anak berdedikasi tinggi.</p>
+        </div>
+
+        <div class="row g-4">
+          <div class="col-md-6 col-lg-3">
+            <div class="doctor-card">
+              <div class="doctor-header">
+                <img src="assets/images/doctor_annisa.png" alt="dr. Annisa Rahma, Sp.OG" class="doctor-avatar">
+                <div class="doctor-info">
+                  <h5>dr. Annisa Rahma, Sp.OG</h5>
+                  <div class="doctor-spec">Spesialis Kebidanan & Kandungan</div>
+                </div>
+              </div>
+              <div class="doctor-schedule-list">
+                <div class="schedule-item"><span class="schedule-day">Senin - Rabu</span><span
+                    class="schedule-time">08.00 - 12.00</span></div>
+              </div>
+              <a href="jadwal-dokter.html" class="btn btn-outline-custom btn-sm w-100 mt-3">Lihat Jadwal Lengkap</a>
+            </div>
+          </div>
+
+          <div class="col-md-6 col-lg-3">
+            <div class="doctor-card">
+              <div class="doctor-header">
+                <img src="assets/images/doctor_budi.png" alt="dr. Budi Santoso, Sp.A" class="doctor-avatar">
+                <div class="doctor-info">
+                  <h5>dr. Budi Santoso, Sp.A</h5>
+                  <div class="doctor-spec">Spesialis Anak & Tumbuh Kembang</div>
+                </div>
+              </div>
+              <div class="doctor-schedule-list">
+                <div class="schedule-item"><span class="schedule-day">Senin - Jumat</span><span
+                    class="schedule-time">09.00 - 13.00</span></div>
+              </div>
+              <a href="jadwal-dokter.html" class="btn btn-outline-custom btn-sm w-100 mt-3">Lihat Jadwal Lengkap</a>
+            </div>
+          </div>
+
+          <div class="col-md-6 col-lg-3">
+            <div class="doctor-card">
+              <div class="doctor-header">
+                <img src="assets/images/doctor_annisa.png" alt="dr. Clara Dewi, Sp.OG" class="doctor-avatar">
+                <div class="doctor-info">
+                  <h5>dr. Clara Dewi, Sp.OG</h5>
+                  <div class="doctor-spec">Spesialis Obstetri & Ginekologi</div>
+                </div>
+              </div>
+              <div class="doctor-schedule-list">
+                <div class="schedule-item"><span class="schedule-day">Selasa & Kamis</span><span
+                    class="schedule-time">14.00 - 18.00</span></div>
+              </div>
+              <a href="jadwal-dokter.html" class="btn btn-outline-custom btn-sm w-100 mt-3">Lihat Jadwal Lengkap</a>
+            </div>
+          </div>
+
+          <div class="col-md-6 col-lg-3">
+            <div class="doctor-card">
+              <div class="doctor-header">
+                <img src="assets/images/doctor_budi.png" alt="dr. Dian Pratama, Sp.A" class="doctor-avatar">
+                <div class="doctor-info">
+                  <h5>dr. Dian Pratama, Sp.A</h5>
+                  <div class="doctor-spec">Spesialis Kesehatan Anak</div>
+                </div>
+              </div>
+              <div class="doctor-schedule-list">
+                <div class="schedule-item"><span class="schedule-day">Senin & Rabu</span><span
+                    class="schedule-time">13.00 - 17.00</span></div>
+              </div>
+              <a href="jadwal-dokter.html" class="btn btn-outline-custom btn-sm w-100 mt-3">Lihat Jadwal Lengkap</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TESTIMONI SECTION -->
+    <section class="py-5 bg-white">
+      <div class="container py-4">
+        <div class="section-header">
+          <span class="badge-custom"><i class="bi bi-chat-quote-fill"></i> Testimoni Pasien</span>
+          <h2 class="section-title">Apa Kata Keluarga Pasien?</h2>
+          <p class="section-subtitle">Pengalaman nyata para ibu melahirkan dan memeriksakan buah hati di RSIA PUTI
+            BUNGSU.</p>
+        </div>
+
+        <div class="swiper swiper-testimonial">
+          <div class="swiper-wrapper">
+            <div class="swiper-slide">
+              <div class="testimonial-card">
+                <div class="quote-icon"><i class="bi bi-quote"></i></div>
+                <div class="rating-stars"><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i
+                    class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i></div>
+                <p class="testimonial-text">"Pelayanan melahirkan di RSIA Puti Bungsu sangat ramah. Dokter obgyn dan
+                  bidan mendampingi dengan sabar dari awal hingga persalinan."</p>
+                <div class="patient-profile">
+                  <img src="assets/images/doctor_annisa.png" alt="Ibu Rahmawati" class="patient-avatar">
+                  <div>
+                    <div class="patient-name">Ibu Rahmawati</div>
+                    <div class="patient-role">Pasien Persalinan VIP</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="swiper-slide">
+              <div class="testimonial-card">
+                <div class="quote-icon"><i class="bi bi-quote"></i></div>
+                <div class="rating-stars"><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i
+                    class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i></div>
+                <p class="testimonial-text">"Pemeriksaan USG 4D sangat memuaskan, dokternya sangat komunikatif dan
+                  penjelasannya detail sekali."</p>
+                <div class="patient-profile">
+                  <img src="assets/images/doctor_annisa.png" alt="Fitri & Hendra" class="patient-avatar">
+                  <div>
+                    <div class="patient-name">Fitri & Hendra</div>
+                    <div class="patient-role">Pasien USG 4D</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="swiper-slide">
+              <div class="testimonial-card">
+                <div class="quote-icon"><i class="bi bi-quote"></i></div>
+                <div class="rating-stars"><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i
+                    class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i></div>
+                <p class="testimonial-text">"Layanan IGD 24 jam responsif cepat saat anak demam tinggi di tengah malam.
+                  Sangat tenang berobat di sini."</p>
+                <div class="patient-profile">
+                  <img src="assets/images/doctor_budi.png" alt="Rian Kurnia" class="patient-avatar">
+                  <div>
+                    <div class="patient-name">Rian Kurnia</div>
+                    <div class="patient-role">Orang Tua Pasien Poli Anak</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="swiper-pagination mt-4"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container">
+      <div class="row gy-4">
+        <div class="col-lg-4">
+          <div class="d-flex align-items-center gap-2 mb-3">
+            <img src="assets/logo/logo.png" alt="Logo RSIA PUTI BUNGSU" class="footer-logo-img">
+          </div>
+          <p class="small text-white-50">
+            Rumah Sakit Ibu dan Anak terpercaya dengan standar pelayanan kesehatan profesional, hangat, dan aman di
+            Padang, Sumatera Barat.
+          </p>
+          <div class="d-flex mt-3">
+            <a href="#" class="social-icon-btn"><i class="bi bi-facebook"></i></a>
+            <a href="#" class="social-icon-btn"><i class="bi bi-instagram"></i></a>
+            <a href="#" class="social-icon-btn"><i class="bi bi-youtube"></i></a>
+            <a href="https://wa.me/6281234567890" target="_blank" class="social-icon-btn"><i
+                class="bi bi-whatsapp"></i></a>
+          </div>
+        </div>
+
+        <div class="col-6 col-lg-2">
+          <h5>Menu Cepat</h5>
+          <ul class="footer-links">
+            <li><a href="index.html">Beranda</a></li>
+            <li><a href="fasilitas.html">Fasilitas Medis</a></li>
+            <li><a href="jadwal-dokter.html">Jadwal Dokter</a></li>
+            <li><a href="alur-pendaftaran.html">Alur Pendaftaran</a></li>
+            <li><a href="dokumentasi.html">Dokumentasi</a></li>
+            <li><a href="tentang-kami.html">Tentang Kami</a></li>
+          </ul>
+        </div>
+
+        <div class="col-6 col-lg-3">
+          <h5>Layanan Medis</h5>
+          <ul class="footer-links">
+            <li><a href="fasilitas.html#rawat-jalan">Poli Kandungan</a></li>
+            <li><a href="fasilitas.html#rawat-jalan">Poli Anak</a></li>
+            <li><a href="fasilitas.html#layanan-unggulan">USG 4D Real-Time</a></li>
+            <li><a href="fasilitas.html#layanan-unggulan">Baby Spa & Hydrotherapy</a></li>
+            <li><a href="fasilitas.html#layanan-24jam">Layanan IGD 24 Jam</a></li>
+          </ul>
+        </div>
+
+        <div class="col-lg-3">
+          <h5>Informasi Kontak</h5>
+          <ul class="list-unstyled small text-white-50">
+            <li class="mb-2"><i class="bi bi-geo-alt-fill text-accent me-2"></i> Jl. Gajah Mada No. 12, Padang</li>
+            <li class="mb-2"><i class="bi bi-telephone-fill text-accent me-2"></i> (0751) 123456</li>
+            <li class="mb-2"><i class="bi bi-whatsapp text-success me-2"></i> 0812-3456-7890</li>
+            <li class="mb-2"><i class="bi bi-envelope-fill text-accent me-2"></i> info@rsiaputibungsu.co.id</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <div class="d-flex flex-column flex-md-row justify-content-between align-items-center gap-2">
+          <div>© 2026 RSIA PUTI BUNGSU. All Rights Reserved.</div>
+          <div class="small text-white-50">Landing Page Website Company Profile</div>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- MODAL JANJI DOKTER -->
+  <div class="modal fade" id="modalRegistration" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content rounded-4 border-0 shadow-lg">
+        <div class="modal-header border-0 pb-0">
+          <div class="d-flex align-items-center gap-2">
+            <div class="brand-icon-box" style="width: 36px; height: 36px; font-size: 1rem;">
+              <i class="bi bi-calendar-check-fill"></i>
+            </div>
+            <h5 class="modal-title fw-bold text-primary-dark">Pendaftaran Janji Dokter</h5>
+          </div>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body p-4">
+          <form id="quickRegForm">
+            <div class="mb-3">
+              <label for="regPatientName" class="form-label fw-semibold small">Nama Pasien</label>
+              <input type="text" class="form-control rounded-3" id="regPatientName" placeholder="Contoh: Anita Wijaya"
+                required>
+            </div>
+            <div class="mb-3">
+              <label for="regDoctorSelect" class="form-label fw-semibold small">Pilih Dokter / Layanan</label>
+              <select class="form-select rounded-3" id="regDoctorSelect" required>
+                <option value="" selected disabled>-- Pilih Dokter / Layanan --</option>
+                <option value="dr. Annisa Rahma, Sp.OG">dr. Annisa Rahma, Sp.OG (Kebidanan)</option>
+                <option value="dr. Budi Santoso, Sp.A">dr. Budi Santoso, Sp.A (Spesialis Anak)</option>
+                <option value="dr. Clara Dewi, Sp.OG">dr. Clara Dewi, Sp.OG (Obgyn)</option>
+                <option value="dr. Dian Pratama, Sp.A">dr. Dian Pratama, Sp.A (Spesialis Anak)</option>
+                <option value="Layanan USG 4D">Layanan USG 4D</option>
+                <option value="Layanan Baby Spa">Layanan Baby Spa</option>
+              </select>
+            </div>
+            <div class="row g-2 mb-3">
+              <div class="col-6">
+                <label for="regDate" class="form-label fw-semibold small">Tanggal</label>
+                <input type="date" class="form-control rounded-3" id="regDate" required>
+              </div>
+              <div class="col-6">
+                <label for="regPhone" class="form-label fw-semibold small">No. WhatsApp</label>
+                <input type="tel" class="form-control rounded-3" id="regPhone" placeholder="0812xxxx" required>
+              </div>
+            </div>
+            <button type="submit" class="btn btn-primary-custom w-100 py-2 fs-6 mt-2">
+              <i class="bi bi-whatsapp me-1"></i> Kirim via WhatsApp
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/swiper@10/swiper-bundle.min.js"></script>
+  <script src="assets/js/main.js"></script>
+</body>
+
+</html>

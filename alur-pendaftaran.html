@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description"
+    content="Alur Pendaftaran Pasien Rawat Jalan dan Rawat Inap RSIA PUTI BUNGSU Padang. Panduan praktis pasien umum, BPJS, dan Asuransi Swasta.">
+  <title>Alur Pendaftaran - RSIA PUTI BUNGSU</title>
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="assets/logo/favicon.png">
+  <link rel="apple-touch-icon" href="assets/logo/favicon.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap"
+    rel="stylesheet">
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+
+<body>
+
+  <!-- Top Bar -->
+  <div class="top-bar d-none d-md-block">
+    <div class="container d-flex justify-content-between align-items-center">
+      <div class="d-flex align-items-center gap-4">
+        <span><i class="bi bi-clock me-1 text-warning"></i> Layanan IGD & Ambulans 24 Jam</span>
+        <a href="tel:0751123456"><i class="bi bi-telephone-fill me-1 text-accent"></i> Emergency: (0751) 123456</a>
+      </div>
+      <div class="d-flex align-items-center gap-3">
+        <a href="tentang-kami.html"><i class="bi bi-geo-alt-fill me-1"></i> Padang, Sumatera Barat</a>
+        <a href="https://wa.me/6281234567890" target="_blank" class="badge bg-success text-white px-2 py-1"><i
+            class="bi bi-whatsapp me-1"></i> Chat WA</a>
+      </div>
+    </div>
+  </div>
+
+  <header>
+    <nav class="navbar navbar-expand-lg navbar-custom">
+      <div class="container">
+        <a class="navbar-brand navbar-brand-logo" href="index.html">
+          <img src="assets/logo/logo.png" alt="Logo RSIA PUTI BUNGSU" class="brand-logo-img">
+        </a>
+
+        <button class="navbar-toggler border-0 shadow-none" type="button" data-bs-toggle="collapse"
+          data-bs-target="#navbarContent">
+          <i class="bi bi-list fs-1 text-primary-dark"></i>
+        </button>
+
+        <div class="collapse navbar-collapse" id="navbarContent">
+          <ul class="navbar-menu navbar-nav ms-auto mb-2 mb-lg-0 align-items-lg-center gap-lg-1">
+            <li class="nav-item"><a class="nav-link nav-link-custom" href="index.html">Beranda</a></li>
+            <li class="nav-item"><a class="nav-link nav-link-custom" href="fasilitas.html">Fasilitas & Pelayanan</a>
+            </li>
+            <li class="nav-item"><a class="nav-link nav-link-custom" href="jadwal-dokter.html">Jadwal Dokter</a></li>
+            <li class="nav-item"><a class="nav-link nav-link-custom active" href="alur-pendaftaran.html">Alur
+                Pendaftaran</a></li>
+            <li class="nav-item"><a class="nav-link nav-link-custom" href="dokumentasi.html">Dokumentasi</a></li>
+            <li class="nav-item"><a class="nav-link nav-link-custom" href="tentang-kami.html">Tentang Kami</a></li>
+          </ul>
+
+          <div class="ms-lg-3 mt-3 mt-lg-0 d-flex gap-2">
+            <button class="btn btn-primary-custom" data-bs-toggle="modal" data-bs-target="#modalRegistration">
+              <i class="bi bi-calendar-check-fill"></i> Buat Janji Dokter
+            </button>
+          </div>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Subpage Header Banner -->
+  <section class="subpage-header">
+    <div class="container">
+      <nav aria-label="breadcrumb">
+        <ol class="breadcrumb breadcrumb-custom">
+          <li class="breadcrumb-item"><a href="index.html">Beranda</a></li>
+          <li class="breadcrumb-item active" aria-current="page">Alur Pendaftaran</li>
+        </ol>
+      </nav>
+      <h1 class="fw-bold text-primary-dark display-5 mb-2">Alur Pendaftaran Pasien</h1>
+      <p class="text-muted lead mb-0">Panduan praktis 6 langkah mudah mendapatkan pelayanan medis di RSIA PUTI BUNGSU.
+      </p>
+    </div>
+  </section>
+
+  <main class="py-5">
+    <div class="container">
+
+      <!-- Timeline Steps -->
+      <div class="timeline-container mb-5">
+        <div class="timeline-row">
+          <div class="step-card">
+            <div class="step-number">1</div>
+            <h5 class="step-title"><i class="bi bi-geo-alt me-1 text-primary"></i> Datang / Online</h5>
+            <p class="step-desc">Pasien datang langsung ke loket atau mendaftar online via WhatsApp/Website.</p>
+          </div>
+
+          <div class="step-card">
+            <div class="step-number">2</div>
+            <h5 class="step-title"><i class="bi bi-card-checklist me-1 text-primary"></i> Pendaftaran</h5>
+            <p class="step-desc">Mengambil nomor antrean loket pendaftaran pasien baru atau pasien ulangan.</p>
+          </div>
+
+          <div class="step-card">
+            <div class="step-number">3</div>
+            <h5 class="step-title"><i class="bi bi-shield-check me-1 text-primary"></i> Verifikasi Data</h5>
+            <p class="step-desc">Petugas memverifikasi identitas, jaminan asuransi/BPJS, dan rekam medis pasien.</p>
+          </div>
+
+          <div class="step-card">
+            <div class="step-number">4</div>
+            <h5 class="step-title"><i class="bi bi-stethoscope me-1 text-primary"></i> Pemeriksaan Dokter</h5>
+            <p class="step-desc">Pemeriksaan tanda vital oleh perawat & konsultasi langsung bersama Dokter Spesialis.
+            </p>
+          </div>
+
+          <div class="step-card">
+            <div class="step-number">5</div>
+            <h5 class="step-title"><i class="bi bi-credit-card me-1 text-primary"></i> Pembayaran</h5>
+            <p class="step-desc">Penyelesaian administrasi kasir (Tunai, Debit/Kredit, BPJS, atau Asuransi Swasta).</p>
+          </div>
+
+          <div class="step-card">
+            <div class="step-number">6</div>
+            <h5 class="step-title"><i class="bi bi-bag-check me-1 text-primary"></i> Pengambilan Obat</h5>
+            <p class="step-desc">Menerima resep obat di apotek disertai penjelasan aturan minum oleh apoteker.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Persyaratan Pendaftaran Pasien Cards -->
+      <div class="row g-4 mt-4">
+        <div class="col-md-4">
+          <div class="p-4 bg-white rounded-4 border shadow-sm h-100">
+            <div class="text-primary fs-2 mb-2"><i class="bi bi-person-vcard"></i></div>
+            <h5 class="fw-bold text-primary-dark mb-2">Pasien Umum / Pribadi</h5>
+            <ul class="facility-feature-list mb-0">
+              <li><i class="bi bi-check-circle-fill"></i> KTP / SIM / Kartu Identitas</li>
+              <li><i class="bi bi-check-circle-fill"></i> Kartu Berobat RSIA Puti Bungsu (jika ada)</li>
+              <li><i class="bi bi-check-circle-fill"></i> Pembayaran Tunai / QRIS / Debit Card</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="col-md-4">
+          <div class="p-4 bg-white rounded-4 border shadow-sm h-100">
+            <div class="text-success fs-2 mb-2"><i class="bi bi-shield-plus"></i></div>
+            <h5 class="fw-bold text-primary-dark mb-2">Pasien BPJS Kesehatan</h5>
+            <ul class="facility-feature-list mb-0">
+              <li><i class="bi bi-check-circle-fill"></i> Kartu BPJS Kesehatan / JKN Digital</li>
+              <li><i class="bi bi-check-circle-fill"></i> Surat Rujukan Faskes 1 (Puskesmas/Klinik)</li>
+              <li><i class="bi bi-check-circle-fill"></i> KTP Pasien & Kartu Keluarga</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="col-md-4">
+          <div class="p-4 bg-white rounded-4 border shadow-sm h-100">
+            <div class="text-info fs-2 mb-2"><i class="bi bi-credit-card-2-front"></i></div>
+            <h5 class="fw-bold text-primary-dark mb-2">Pasien Asuransi Swasta</h5>
+            <ul class="facility-feature-list mb-0">
+              <li><i class="bi bi-check-circle-fill"></i> Kartu Peserta Asuransi / Admedika</li>
+              <li><i class="bi bi-check-circle-fill"></i> Form Klaim Asuransi Terkait</li>
+              <li><i class="bi bi-check-circle-fill"></i> KTP Pasien / Pemegang Polis</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <!-- Emergency CTA -->
+      <div class="emergency-banner mt-5 text-center">
+        <h3 class="fw-bold text-white mb-2">Butuh Bantuan Pendaftaran Cepat?</h3>
+        <p class="text-white-50 mb-4">Tim Administrasi RSIA Puti Bungsu siap membantu proses pendaftaran Anda secara
+          online.</p>
+        <button class="btn btn-secondary-custom btn-lg" data-bs-toggle="modal" data-bs-target="#modalRegistration">
+          <i class="bi bi-whatsapp me-1"></i> Daftar Sekarang via WhatsApp
+        </button>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="row gy-4">
+        <div class="col-lg-4">
+          <div class="d-flex align-items-center gap-2 mb-3">
+            <img src="assets/logo/logo.png" alt="Logo RSIA PUTI BUNGSU" class="footer-logo-img">
+          </div>
+          <p class="small text-white-50">Rumah Sakit Ibu dan Anak terpercaya di Padang, Sumatera Barat.</p>
+        </div>
+        <div class="col-6 col-lg-2">
+          <h5>Menu Cepat</h5>
+          <ul class="footer-links">
+            <li><a href="index.html">Beranda</a></li>
+            <li><a href="fasilitas.html">Fasilitas Medis</a></li>
+            <li><a href="jadwal-dokter.html">Jadwal Dokter</a></li>
+            <li><a href="alur-pendaftaran.html">Alur Pendaftaran</a></li>
+            <li><a href="dokumentasi.html">Dokumentasi</a></li>
+            <li><a href="tentang-kami.html">Tentang Kami</a></li>
+          </ul>
+        </div>
+        <div class="col-6 col-lg-3">
+          <h5>Layanan Medis</h5>
+          <ul class="footer-links">
+            <li><a href="fasilitas.html">Poli Kebidanan</a></li>
+            <li><a href="fasilitas.html">Poli Anak</a></li>
+          </ul>
+        </div>
+        <div class="col-lg-3">
+          <h5>Informasi Kontak</h5>
+          <ul class="list-unstyled small text-white-50">
+            <li class="mb-2"><i class="bi bi-geo-alt-fill text-accent me-2"></i> Jl. Gajah Mada No. 12, Padang</li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom text-center pt-3 border-top border-secondary">
+        <div>© 2026 RSIA PUTI BUNGSU. All Rights Reserved.</div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Modal Janji Dokter -->
+  <div class="modal fade" id="modalRegistration" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content rounded-4 border-0 shadow-lg">
+        <div class="modal-header border-0 pb-0">
+          <h5 class="modal-title fw-bold text-primary-dark">Pendaftaran Janji Dokter</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body p-4">
+          <form id="quickRegForm">
+            <div class="mb-3">
+              <label for="regPatientName" class="form-label fw-semibold small">Nama Pasien</label>
+              <input type="text" class="form-control rounded-3" id="regPatientName" required>
+            </div>
+            <div class="mb-3">
+              <label for="regDoctorSelect" class="form-label fw-semibold small">Pilih Dokter / Layanan</label>
+              <select class="form-select rounded-3" id="regDoctorSelect" required>
+                <option value="dr. Annisa Rahma, Sp.OG">dr. Annisa Rahma, Sp.OG</option>
+                <option value="dr. Budi Santoso, Sp.A">dr. Budi Santoso, Sp.A</option>
+              </select>
+            </div>
+            <div class="row g-2 mb-3">
+              <div class="col-6">
+                <label for="regDate" class="form-label fw-semibold small">Tanggal</label>
+                <input type="date" class="form-control rounded-3" id="regDate" required>
+              </div>
+              <div class="col-6">
+                <label for="regPhone" class="form-label fw-semibold small">No WhatsApp</label>
+                <input type="tel" class="form-control rounded-3" id="regPhone" required>
+              </div>
+            </div>
+            <button type="submit" class="btn btn-primary-custom w-100 py-2">Kirim via WhatsApp</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="assets/js/main.js"></script>
+</body>
+
+</html>

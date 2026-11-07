@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description"
+    content="Fasilitas dan Pelayanan Medis Lengkap RSIA PUTI BUNGSU - Layanan Unggulan USG 4D, Baby Spa, Poliklinik Rawat Jalan, Rawat Inap VIP & IGD 24 Jam.">
+  <title>Fasilitas & Pelayanan - RSIA PUTI BUNGSU</title>
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="assets/logo/favicon.png">
+  <link rel="apple-touch-icon" href="assets/logo/favicon.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap"
+    rel="stylesheet">
+
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+
+<body>
+
+  <!-- Top Bar -->
+  <div class="top-bar d-none d-md-block">
+    <div class="container d-flex justify-content-between align-items-center">
+      <div class="d-flex align-items-center gap-4">
+        <span><i class="bi bi-clock me-1 text-warning"></i> Layanan IGD & Ambulans 24 Jam</span>
+        <a href="tel:0751123456"><i class="bi bi-telephone-fill me-1 text-accent"></i> Emergency: (0751) 123456</a>
+      </div>
+      <div class="d-flex align-items-center gap-3">
+        <a href="tentang-kami.html"><i class="bi bi-geo-alt-fill me-1"></i> Padang, Sumatera Barat</a>
+        <a href="https://wa.me/6281234567890" target="_blank" class="badge bg-success text-white px-2 py-1"><i
+            class="bi bi-whatsapp me-1"></i> Chat WA</a>
+      </div>
+    </div>
+  </div>
+
+  <header>
+    <nav class="navbar navbar-expand-lg navbar-custom">
+      <div class="container">
+        <a class="navbar-brand navbar-brand-logo" href="index.html">
+          <img src="assets/logo/logo.png" alt="Logo RSIA PUTI BUNGSU" class="brand-logo-img">
+        </a>
+
+        <button class="navbar-toggler border-0 shadow-none" type="button" data-bs-toggle="collapse"
+          data-bs-target="#navbarContent">
+          <i class="bi bi-list fs-1 text-primary-dark"></i>
+        </button>
+
+        <div class="collapse navbar-collapse" id="navbarContent">
+          <ul class="navbar-menu navbar-nav ms-auto mb-2 mb-lg-0 align-items-lg-center gap-lg-1">
+            <li class="nav-item"><a class="nav-link nav-link-custom" href="index.html">Beranda</a></li>
+
+            <li class="nav-item dropdown">
+              <a class="nav-link nav-link-custom active dropdown-toggle" href="fasilitas.html" id="fasilitasDropdown"
+                role="button" data-bs-toggle="dropdown">
+                Fasilitas & Pelayanan
+              </a>
+              <ul class="dropdown-menu border-0 shadow-lg rounded-3 p-2 mt-2">
+                <li><a class="dropdown-item py-2 rounded-2 fw-semibold" href="#layanan-unggulan"><i
+                      class="bi bi-star-fill me-2 text-warning"></i> Layanan Unggulan</a></li>
+                <li><a class="dropdown-item py-2 rounded-2 fw-semibold" href="#rawat-jalan"><i
+                      class="bi bi-clipboard-pulse me-2 text-primary"></i> Rawat Jalan (Poli)</a></li>
+                <li><a class="dropdown-item py-2 rounded-2 fw-semibold" href="#rawat-inap"><i
+                      class="bi bi-hospital me-2 text-primary"></i> Rawat Inap</a></li>
+                <li><a class="dropdown-item py-2 rounded-2 fw-semibold text-danger" href="#layanan-24jam"><i
+                      class="bi bi-ambulance me-2"></i> Layanan 24 Jam</a></li>
+              </ul>
+            </li>
+
+            <li class="nav-item"><a class="nav-link nav-link-custom" href="jadwal-dokter.html">Jadwal Dokter</a></li>
+            <li class="nav-item"><a class="nav-link nav-link-custom" href="alur-pendaftaran.html">Alur Pendaftaran</a>
+            </li>
+            <li class="nav-item"><a class="nav-link nav-link-custom" href="dokumentasi.html">Dokumentasi</a></li>
+            <li class="nav-item"><a class="nav-link nav-link-custom" href="tentang-kami.html">Tentang Kami</a></li>
+          </ul>
+
+          <div class="ms-lg-3 mt-3 mt-lg-0 d-flex gap-2">
+            <button class="btn btn-primary-custom" data-bs-toggle="modal" data-bs-target="#modalRegistration">
+              <i class="bi bi-calendar-check-fill"></i> Buat Janji Dokter
+            </button>
+          </div>
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Subpage Banner -->
+  <section class="subpage-header">
+    <div class="container">
+      <nav aria-label="breadcrumb">
+        <ol class="breadcrumb breadcrumb-custom">
+          <li class="breadcrumb-item"><a href="index.html">Beranda</a></li>
+          <li class="breadcrumb-item active" aria-current="page">Fasilitas & Pelayanan</li>
+        </ol>
+      </nav>
+      <h1 class="fw-bold text-primary-dark display-5 mb-2">Fasilitas & Pelayanan Medis</h1>
+      <p class="text-muted lead mb-0">Memberikan keamanan medis komprehensif dan kenyamanan maksimal bagi keluarga Anda.
+      </p>
+    </div>
+  </section>
+
+  <main class="py-5">
+    <div class="container">
+
+      <!-- Navigation Pills -->
+      <ul class="nav nav-pills custom-pills justify-content-center mb-5" id="facilityPillsTab" role="tablist">
+        <li class="nav-item">
+          <button class="nav-link active" id="pills-unggulan-tab" data-bs-toggle="pill" data-bs-target="#pills-unggulan"
+            type="button"><i class="bi bi-star-fill me-1"></i> Layanan Unggulan</button>
+        </li>
+        <li class="nav-item">
+          <button class="nav-link" id="pills-rawat-jalan-tab" data-bs-toggle="pill" data-bs-target="#pills-rawat-jalan"
+            type="button"><i class="bi bi-clipboard2-pulse me-1"></i> Rawat Jalan</button>
+        </li>
+        <li class="nav-item">
+          <button class="nav-link" id="pills-rawat-inap-tab" data-bs-toggle="pill" data-bs-target="#pills-rawat-inap"
+            type="button"><i class="bi bi-door-open-fill me-1"></i> Rawat Inap</button>
+        </li>
+        <li class="nav-item">
+          <button class="nav-link text-danger" id="pills-24jam-tab" data-bs-toggle="pill" data-bs-target="#pills-24jam"
+            type="button"><i class="bi bi-heart-pulse-fill me-1"></i> Layanan 24 Jam</button>
+        </li>
+      </ul>
+
+      <!-- Content -->
+      <div class="tab-content">
+        <!-- 1. Layanan Unggulan -->
+        <div class="tab-pane fade show active" id="pills-unggulan">
+          <div class="row g-4">
+            <div class="col-md-4">
+              <div class="custom-card">
+                <div class="card-img-wrapper">
+                  <img src="assets/images/service_usg4d.png" alt="USG 4D Real-Time">
+                </div>
+                <div class="card-body-custom">
+                  <div class="card-tag">Teknologi Modern</div>
+                  <h4 class="fw-bold mb-2">USG 4D Real-Time</h4>
+                  <p class="text-muted small">Pemeriksaan ultrasonografi 4D berteknologi tinggi untuk melihat ekspresi
+                    wajah dan gerakan janin secara nyata dan jernih.</p>
+                  <button class="btn btn-outline-custom btn-sm w-100 mt-auto" data-bs-toggle="modal"
+                    data-bs-target="#modalRegistration">
+                    <i class="bi bi-whatsapp"></i> Reservasi USG 4D
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-md-4">
+              <div class="custom-card">
+                <div class="card-img-wrapper">
+                  <img src="assets/images/service_babyspa.png" alt="Baby Spa">
+                </div>
+                <div class="card-body-custom">
+                  <div class="card-tag">Relaksasi Bayi</div>
+                  <h4 class="fw-bold mb-2">Baby Spa & Hydrotherapy</h4>
+                  <p class="text-muted small">Perawatan berenang bayi dalam air hangat steril dan pijat bayi profesional
+                    untuk merangsang motorik dan membuat tidur nyenyak.</p>
+                  <button class="btn btn-outline-custom btn-sm w-100 mt-auto" data-bs-toggle="modal"
+                    data-bs-target="#modalRegistration">
+                    <i class="bi bi-whatsapp"></i> Booking Baby Spa
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-md-4">
+              <div class="custom-card">
+                <div class="card-img-wrapper">
+                  <img src="assets/images/service_prenatal_yoga.png" alt="Prenatal Yoga">
+                </div>
+                <div class="card-body-custom">
+                  <div class="card-tag">Kehamilan Sehat</div>
+                  <h4 class="fw-bold mb-2">Prenatal Yoga & Senam Hamil</h4>
+                  <p class="text-muted small">Kelas senam hamil yang dipandu bidan bersertifikat untuk mempersiapkan
+                    panggul, pernapasan, dan mental menuju persalinan lancar.</p>
+                  <button class="btn btn-outline-custom btn-sm w-100 mt-auto" data-bs-toggle="modal"
+                    data-bs-target="#modalRegistration">
+                    <i class="bi bi-whatsapp"></i> Daftar Kelas Yoga
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 2. Rawat Jalan -->
+        <div class="tab-pane fade" id="pills-rawat-jalan">
+          <div class="row g-4 align-items-center">
+            <div class="col-lg-6">
+              <h3 class="fw-bold text-primary-dark mb-3">Poliklinik Spesialis Rawat Jalan</h3>
+              <p class="text-muted">Poliklinik RSIA PUTI BUNGSU didesain nyaman dan bebas antrean panjang dengan sistem
+                pendaftaran online yang efisien.</p>
+
+              <div class="d-flex flex-column gap-3 mt-4">
+                <div class="d-flex align-items-start gap-3 bg-white p-3 rounded-3 shadow-sm border">
+                  <div class="bg-soft-primary p-2 rounded-circle text-primary fs-4"><i class="bi bi-gender-female"></i>
+                  </div>
+                  <div>
+                    <h6 class="fw-bold mb-1">Poli Kebidanan & Kandungan (Obgyn)</h6>
+                    <p class="small text-muted mb-0">Pemeriksaan kehamilan rutin, konsultasi fertilitas, keluarga
+                      berencana (KB), dan kesehatan reproduksi.</p>
+                  </div>
+                </div>
+
+                <div class="d-flex align-items-start gap-3 bg-white p-3 rounded-3 shadow-sm border">
+                  <div class="bg-soft-primary p-2 rounded-circle text-primary fs-4"><i class="bi bi-emoji-smile"></i>
+                  </div>
+                  <div>
+                    <h6 class="fw-bold mb-1">Poli Kesehatan Anak & Imunisasi</h6>
+                    <p class="small text-muted mb-0">Imunisasi dasar & lanjutan, pemantauan tumbuh kembang, penanganan
+                      nutrisi bayi, dan penyakit anak.</p>
+                  </div>
+                </div>
+
+                <div class="d-flex align-items-start gap-3 bg-white p-3 rounded-3 shadow-sm border">
+                  <div class="bg-soft-primary p-2 rounded-circle text-primary fs-4"><i class="bi bi-heart-pulse"></i>
+                  </div>
+                  <div>
+                    <h6 class="fw-bold mb-1">Poli Umum & Konsultasi Laktasi</h6>
+                    <p class="small text-muted mb-0">Pemeriksaan medis umum dan edukasi teknik menyusui benar oleh
+                      konselor laktasi terlatih.</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-lg-6">
+              <div class="bg-primary-dark text-white p-4 rounded-4 shadow-lg">
+                <h4 class="fw-bold text-white mb-3"><i class="bi bi-clock-history text-accent"></i> Jam Operasional Poli
+                </h4>
+                <ul class="list-unstyled mb-4">
+                  <li class="d-flex justify-content-between border-bottom border-secondary py-2">
+                    <span>Senin - Sabtu:</span>
+                    <span class="fw-bold text-accent">08.00 - 20.00 WIB</span>
+                  </li>
+                  <li class="d-flex justify-content-between py-2">
+                    <span>Minggu & Hari Libur:</span>
+                    <span class="fw-bold text-warning">Dengan Perjanjian</span>
+                  </li>
+                </ul>
+                <a href="jadwal-dokter.html" class="btn btn-secondary-custom w-100">Lihat Seluruh Jadwal Dokter</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3. Rawat Inap -->
+        <div class="tab-pane fade" id="pills-rawat-inap">
+          <div class="row g-4">
+            <div class="col-md-6 col-lg-4">
+              <div class="room-card">
+                <div class="position-relative">
+                  <img src="assets/images/room_vip.png" alt="Kamar VIP" class="w-100"
+                    style="height: 220px; object-fit: cover;">
+                  <span class="room-badge">VIP Room</span>
+                </div>
+                <div class="p-4">
+                  <h4 class="fw-bold mb-2">Kamar VIP Puti Bungsu</h4>
+                  <p class="text-muted small">Ruang perawatan privat dan tenang untuk kenyamanan optimal ibu pasca
+                    persalinan.</p>
+                  <ul class="facility-feature-list">
+                    <li><i class="bi bi-check-circle-fill"></i> 1 Bed Pasien Elektrik Motorized</li>
+                    <li><i class="bi bi-check-circle-fill"></i> Sofa Bed Penunggu + Bassinet Bayi</li>
+                    <li><i class="bi bi-check-circle-fill"></i> AC, Smart TV 43 Inch & WiFi Kencang</li>
+                    <li><i class="bi bi-check-circle-fill"></i> Kamar Mandi Dalam Air Hangat</li>
+                  </ul>
+                  <button class="btn btn-outline-custom btn-sm w-100" data-bs-toggle="modal"
+                    data-bs-target="#modalRegistration">Cek Ketersediaan Room</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-md-6 col-lg-4">
+              <div class="room-card">
+                <div class="position-relative">
+                  <img src="assets/images/room_vip.png" alt="VVIP Suite" class="w-100"
+                    style="height: 220px; object-fit: cover;">
+                  <span class="room-badge bg-warning text-dark">VVIP Suite</span>
+                </div>
+                <div class="p-4">
+                  <h4 class="fw-bold mb-2">VVIP President Suite</h4>
+                  <p class="text-muted small">Fasilitas terbaik dengan ruang tamu terpisah untuk kenyamanan kunjungan
+                    keluarga besar.</p>
+                  <ul class="facility-feature-list">
+                    <li><i class="bi bi-check-circle-fill"></i> Ruang Tamu Keluarga Terpisah</li>
+                    <li><i class="bi bi-check-circle-fill"></i> Kulkas 2 Pintu, Microwave, Dispenser</li>
+                    <li><i class="bi bi-check-circle-fill"></i> Amenities Premium & Welcome Drink</li>
+                    <li><i class="bi bi-check-circle-fill"></i> Layanan Bidan Standby 24 Jam</li>
+                  </ul>
+                  <button class="btn btn-outline-custom btn-sm w-100" data-bs-toggle="modal"
+                    data-bs-target="#modalRegistration">Cek Ketersediaan Room</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-md-6 col-lg-4">
+              <div class="room-card">
+                <div class="position-relative">
+                  <img src="assets/images/room_vip.png" alt="Kamar Kelas 1" class="w-100"
+                    style="height: 220px; object-fit: cover;">
+                  <span class="room-badge bg-secondary">Kelas 1</span>
+                </div>
+                <div class="p-4">
+                  <h4 class="fw-bold mb-2">Kamar Kelas 1 Standard</h4>
+                  <p class="text-muted small">Ruangan berkapasitas 2 bed dengan sekat privasi kain gorden higienis.</p>
+                  <ul class="facility-feature-list">
+                    <li><i class="bi bi-check-circle-fill"></i> Maximum 2 Pasien Per Room</li>
+                    <li><i class="bi bi-check-circle-fill"></i> Kursi Penunggu Pasien & Lemari</li>
+                    <li><i class="bi bi-check-circle-fill"></i> Full AC & Kamar Mandi Dalam</li>
+                    <li><i class="bi bi-check-circle-fill"></i> Makanan Bergizi 3x Sehari</li>
+                  </ul>
+                  <button class="btn btn-outline-custom btn-sm w-100" data-bs-toggle="modal"
+                    data-bs-target="#modalRegistration">Cek Ketersediaan Room</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 4. Layanan 24 Jam -->
+        <div class="tab-pane fade" id="pills-24jam">
+          <div class="row g-4">
+            <div class="col-md-6 col-lg-3">
+              <div class="p-4 bg-white rounded-4 border border-danger shadow-sm text-center">
+                <div class="text-danger fs-1 mb-2"><i class="bi bi-ambulance"></i></div>
+                <h5 class="fw-bold">IGD 24 Jam</h5>
+                <p class="small text-muted">Penanganan darurat medis kebidanan dan bayi baru lahir cepat & tepat.</p>
+                <a href="tel:0751123456" class="btn btn-danger btn-sm rounded-pill w-100"><i
+                    class="bi bi-telephone-fill"></i> Hubungi IGD</a>
+              </div>
+            </div>
+
+            <div class="col-md-6 col-lg-3">
+              <div class="p-4 bg-white rounded-4 border shadow-sm text-center">
+                <div class="text-primary fs-1 mb-2"><i class="bi bi-heart-pulse"></i></div>
+                <h5 class="fw-bold">VK / Persalinan 24H</h5>
+                <p class="small text-muted">Kamar bersalin modern siap melayani proses persalinan normal maupun Caesar
+                  24 jam.</p>
+                <a href="https://wa.me/6281234567890" target="_blank" class="btn btn-outline-custom btn-sm w-100"><i
+                    class="bi bi-whatsapp"></i> Konfirmasi VK</a>
+              </div>
+            </div>
+
+            <div class="col-md-6 col-lg-3">
+              <div class="p-4 bg-white rounded-4 border shadow-sm text-center">
+                <div class="text-primary fs-1 mb-2"><i class="bi bi-capsule"></i></div>
+                <h5 class="fw-bold">Apotek 24 Jam</h5>
+                <p class="small text-muted">Penyediaan obat-obatan khusus ibu dan anak terlengkap standby 24 jam sehari.
+                </p>
+                <a href="tentang-kami.html" class="btn btn-outline-custom btn-sm w-100">Info Layanan</a>
+              </div>
+            </div>
+
+            <div class="col-md-6 col-lg-3">
+              <div class="p-4 bg-white rounded-4 border shadow-sm text-center">
+                <div class="text-primary fs-1 mb-2"><i class="bi bi-truck"></i></div>
+                <h5 class="fw-bold">Ambulans Penjemputan</h5>
+                <p class="small text-muted">Armada ambulans siap jemput pasien dalam kondisi darurat di area Padang &
+                  sekitarnya.</p>
+                <a href="tel:0751123456" class="btn btn-outline-custom btn-sm w-100">Panggil Ambulans</a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="row gy-4">
+        <div class="col-lg-4">
+          <div class="d-flex align-items-center gap-2 mb-3">
+            <img src="assets/logo/logo.png" alt="Logo RSIA PUTI BUNGSU" class="footer-logo-img">
+          </div>
+          <p class="small text-white-50">Rumah Sakit Ibu dan Anak terpercaya dengan standar pelayanan kesehatan
+            profesional, hangat, dan aman di Padang.</p>
+        </div>
+        <div class="col-6 col-lg-2">
+          <h5>Menu Cepat</h5>
+          <ul class="footer-links">
+            <li><a href="index.html">Beranda</a></li>
+            <li><a href="fasilitas.html">Fasilitas Medis</a></li>
+            <li><a href="jadwal-dokter.html">Jadwal Dokter</a></li>
+            <li><a href="alur-pendaftaran.html">Alur Pendaftaran</a></li>
+            <li><a href="dokumentasi.html">Dokumentasi</a></li>
+            <li><a href="tentang-kami.html">Tentang Kami</a></li>
+          </ul>
+        </div>
+        <div class="col-6 col-lg-3">
+          <h5>Layanan Medis</h5>
+          <ul class="footer-links">
+            <li><a href="fasilitas.html">Poli Kandungan</a></li>
+            <li><a href="fasilitas.html">Poli Anak</a></li>
+            <li><a href="fasilitas.html">USG 4D Real-Time</a></li>
+            <li><a href="fasilitas.html">Baby Spa & Hydrotherapy</a></li>
+          </ul>
+        </div>
+        <div class="col-lg-3">
+          <h5>Informasi Kontak</h5>
+          <ul class="list-unstyled small text-white-50">
+            <li class="mb-2"><i class="bi bi-geo-alt-fill text-accent me-2"></i> Jl. Gajah Mada No. 12, Padang</li>
+            <li class="mb-2"><i class="bi bi-telephone-fill text-accent me-2"></i> (0751) 123456</li>
+            <li class="mb-2"><i class="bi bi-whatsapp text-success me-2"></i> 0812-3456-7890</li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom text-center pt-3 border-top border-secondary">
+        <div>© 2026 RSIA PUTI BUNGSU. All Rights Reserved.</div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Modal Janji Dokter -->
+  <div class="modal fade" id="modalRegistration" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content rounded-4 border-0 shadow-lg">
+        <div class="modal-header border-0 pb-0">
+          <h5 class="modal-title fw-bold text-primary-dark">Pendaftaran Janji Dokter</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body p-4">
+          <form id="quickRegForm">
+            <div class="mb-3">
+              <label for="regPatientName" class="form-label fw-semibold small">Nama Pasien</label>
+              <input type="text" class="form-control rounded-3" id="regPatientName" required>
+            </div>
+            <div class="mb-3">
+              <label for="regDoctorSelect" class="form-label fw-semibold small">Pilih Dokter / Layanan</label>
+              <select class="form-select rounded-3" id="regDoctorSelect" required>
+                <option value="dr. Annisa Rahma, Sp.OG">dr. Annisa Rahma, Sp.OG</option>
+                <option value="dr. Budi Santoso, Sp.A">dr. Budi Santoso, Sp.A</option>
+                <option value="Layanan USG 4D">Layanan USG 4D</option>
+                <option value="Layanan Baby Spa">Layanan Baby Spa</option>
+              </select>
+            </div>
+            <div class="row g-2 mb-3">
+              <div class="col-6">
+                <label for="regDate" class="form-label fw-semibold small">Tanggal</label>
+                <input type="date" class="form-control rounded-3" id="regDate" required>
+              </div>
+              <div class="col-6">
+                <label for="regPhone" class="form-label fw-semibold small">No WhatsApp</label>
+                <input type="tel" class="form-control rounded-3" id="regPhone" required>
+              </div>
+            </div>
+            <button type="submit" class="btn btn-primary-custom w-100 py-2">Kirim via WhatsApp</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="assets/js/main.js"></script>
+</body>
+
+</html>
