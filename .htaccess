@@ -1,17 +1,15 @@
 DirectoryIndex index.php index.html
 
 <IfModule mod_rewrite.c>
-  RewriteEngine On
-  RewriteBase /putibungsu/
+    RewriteEngine On
+    RewriteBase /
 
-  # Allow direct access to assets and files
-  RewriteCond %{REQUEST_FILENAME} !-f
-  RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteCond %{REQUEST_FILENAME} !-d
 
-  # Route everything else to index.php
-  RewriteRule ^(.*)$ index.php/$1 [L]
+    RewriteRule ^(.*)$ index.php/$1 [L]
 </IfModule>
 
 <IfModule !mod_rewrite.c>
-  ErrorDocument 404 /index.php
+    ErrorDocument 404 /index.php
 </IfModule>
