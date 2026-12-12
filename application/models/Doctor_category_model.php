@@ -20,7 +20,7 @@ class Doctor_category_model extends CI_Model {
         `description` TEXT DEFAULT NULL,
         `created_at` TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
         PRIMARY KEY (`id`)
-      ) ENGINE=InnoDB DEFAULT CHARSET=utf8;";
+      ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;";
       @$this->db->query($sql);
 
       $check = @$this->db->get('doctor_categories');
@@ -41,6 +41,7 @@ class Doctor_category_model extends CI_Model {
    */
   public function get_categories() {
     if ($this->db && $this->db->conn_id) {
+      @$this->db->order_by('id', 'ASC');
       $query = @$this->db->get('doctor_categories');
       if ($query && $query->num_rows() > 0) {
         return $query->result_array();
@@ -52,6 +53,38 @@ class Doctor_category_model extends CI_Model {
       array('id' => 1, 'slug' => 'sp-og', 'name' => 'Spesialis Kebidanan & Kandungan (Sp.OG)', 'description' => 'Pemeriksaan kehamilan, persalinan, dan organ reproduksi wanita.'),
       array('id' => 2, 'slug' => 'sp-a', 'name' => 'Spesialis Anak (Sp.A)', 'description' => 'Pelayanan kesehatan bayi, anak, imunisasi, dan tumbuh kembang.')
     );
+  }
+
+  /**
+   * Generate a clean, unique slug (a-z, 0-9, hyphens) for specialist category filtering
+   */
+  public function sanitize_slug($raw_slug, $fallback_name = '', $exclude_id = null) {
+    $source = trim((string)$raw_slug) !== '' ? trim((string)$raw_slug) : trim((string)$fallback_name);
+    $base_slug = strtolower($source);
+    $base_slug = preg_replace('/[^a-z0-9]+/', '-', $base_slug);
+    $base_slug = trim((string)$base_slug, '-');
+    if ($base_slug === '') {
+      $base_slug = 'spesialis';
+    }
+
+    $slug = $base_slug;
+    if ($this->db && $this->db->conn_id) {
+      $suffix = 2;
+      while (true) {
+        @$this->db->where('slug', $slug);
+        if (!empty($exclude_id)) {
+          @$this->db->where('id !=', (int)$exclude_id);
+        }
+        $exists = @$this->db->get('doctor_categories');
+        if (!$exists || $exists->num_rows() === 0) {
+          break;
+        }
+        $slug = $base_slug . '-' . $suffix;
+        $suffix++;
+      }
+    }
+
+    return $slug;
   }
 
   /**

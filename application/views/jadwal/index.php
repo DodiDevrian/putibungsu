@@ -21,18 +21,50 @@
       <!-- Filter Buttons -->
       <div class="d-flex flex-wrap justify-content-center gap-2 mb-5">
         <button class="btn btn-outline-custom active" data-doctor-filter="all">Semua Spesialis</button>
-        <button class="btn btn-outline-custom" data-doctor-filter="sp-og"><i class="bi bi-gender-female me-1"></i> Spesialis Obgyn (Sp.OG)</button>
-        <button class="btn btn-outline-custom" data-doctor-filter="sp-a"><i class="bi bi-emoji-smile me-1"></i> Spesialis Anak (Sp.A)</button>
+        <?php if (!empty($categories)): ?>
+          <?php foreach ($categories as $cat): ?>
+            <?php
+              $cat_slug = trim((string)($cat['slug'] ?? ''));
+              if ($cat_slug === '') {
+                continue;
+              }
+              $cat_slug_lower = strtolower($cat_slug);
+              if ($cat_slug_lower === 'sp-og') {
+                $cat_icon = 'bi-gender-female';
+              } elseif ($cat_slug_lower === 'sp-a') {
+                $cat_icon = 'bi-emoji-smile';
+              } else {
+                $cat_icon = 'bi-person-badge';
+              }
+            ?>
+            <button class="btn btn-outline-custom" data-doctor-filter="<?php echo html_escape($cat_slug); ?>">
+              <i class="bi <?php echo $cat_icon; ?> me-1"></i> <?php echo html_escape($cat['name']); ?>
+            </button>
+          <?php endforeach; ?>
+        <?php else: ?>
+          <button class="btn btn-outline-custom" data-doctor-filter="sp-og"><i class="bi bi-gender-female me-1"></i> Spesialis Obgyn (Sp.OG)</button>
+          <button class="btn btn-outline-custom" data-doctor-filter="sp-a"><i class="bi bi-emoji-smile me-1"></i> Spesialis Anak (Sp.A)</button>
+        <?php endif; ?>
       </div>
 
       <!-- Doctors Grid -->
       <div class="row g-4" id="doctorsGrid">
         <?php if (!empty($doctors)): ?>
           <?php foreach ($doctors as $doc): ?>
-            <div class="col-md-6 col-lg-6 doctor-item" data-category="<?php echo html_escape($doc['category']); ?>">
+            <div class="col-md-6 col-lg-6 doctor-item" data-category="<?php echo html_escape(trim((string)$doc['category'])); ?>">
               <div class="doctor-card">
                 <div class="doctor-header">
-                  <img src="<?php echo base_url($doc['photo']); ?>" alt="<?php echo html_escape($doc['name']); ?>" class="doctor-avatar">
+                  <button type="button"
+                          class="doctor-avatar-btn"
+                          data-bs-toggle="modal"
+                          data-bs-target="#modalDoctorPhoto"
+                          data-doctor-photo="<?php echo base_url($doc['photo']); ?>"
+                          data-doctor-name="<?php echo html_escape($doc['name']); ?>"
+                          data-doctor-specialty="<?php echo html_escape($doc['specialty']); ?>"
+                          title="Klik untuk melihat foto <?php echo html_escape($doc['name']); ?>"
+                          aria-label="Lihat foto <?php echo html_escape($doc['name']); ?>">
+                    <img src="<?php echo base_url($doc['photo']); ?>" alt="<?php echo html_escape($doc['name']); ?>" class="doctor-avatar" width="96" height="96" loading="lazy">
+                  </button>
                   <div class="doctor-info">
                     <h5><?php echo html_escape($doc['name']); ?></h5>
                     <div class="doctor-spec"><i class="bi bi-patch-check-fill me-1"></i> <?php echo html_escape($doc['specialty']); ?></div>
@@ -53,6 +85,10 @@
             </div>
           <?php endforeach; ?>
         <?php endif; ?>
+      </div>
+      <div id="doctorsEmptyFilterState" class="d-none text-center py-5 text-muted">
+        <i class="bi bi-person-badge fs-1 d-block mb-2 opacity-50"></i>
+        Belum ada jadwal dokter untuk kategori spesialis ini.
       </div>
     </div>
   </section>

@@ -93,20 +93,29 @@ class Admin extends CI_Controller {
 
     if ($this->input->post()) {
       $uploaded_photo = $this->_upload_file('photo', 'assets/images/doctor_annisa.png');
+      $category = trim((string)$this->input->post('category', TRUE));
+      if ($category === '') {
+        $cats = $this->Doctor_category_model->get_categories();
+        $category = !empty($cats[0]['slug']) ? trim((string)$cats[0]['slug']) : 'sp-og';
+      }
 
       $data = array(
-        'name' => $this->input->post('name', TRUE),
-        'specialty' => $this->input->post('specialty', TRUE),
-        'category' => $this->input->post('category', TRUE),
+        'name' => trim((string)$this->input->post('name', TRUE)),
+        'specialty' => trim((string)$this->input->post('specialty', TRUE)),
+        'category' => $category,
         'photo' => $uploaded_photo,
         'status' => 'active'
       );
 
-      $days = $this->input->post('days', TRUE);
-      $time_slot = $this->input->post('time_slot', TRUE);
+      $days = trim((string)$this->input->post('days', TRUE));
+      $time_slot = trim((string)$this->input->post('time_slot', TRUE));
 
       $doc_id = $this->Doctor_model->insert_doctor($data, $days, $time_slot);
-      $this->session->set_flashdata('success', 'Dokter baru berhasil ditambahkan.');
+      if ($doc_id) {
+        $this->session->set_flashdata('success', 'Dokter baru berhasil ditambahkan.');
+      } else {
+        $this->session->set_flashdata('error', 'Gagal menyimpan data dokter baru. Silakan periksa input dan coba lagi.');
+      }
     }
 
     redirect('admin/doctors');
@@ -120,18 +129,26 @@ class Admin extends CI_Controller {
       $old_photo = $this->input->post('old_photo', TRUE);
 
       $uploaded_photo = $this->_upload_file('photo', $old_photo ?: 'assets/images/doctor_annisa.png');
+      $category = trim((string)$this->input->post('category', TRUE));
+      if ($category === '') {
+        $cats = $this->Doctor_category_model->get_categories();
+        $category = !empty($cats[0]['slug']) ? trim((string)$cats[0]['slug']) : 'sp-og';
+      }
 
       $data = array(
-        'name'      => $this->input->post('name', TRUE),
-        'specialty' => $this->input->post('specialty', TRUE),
-        'category'  => $this->input->post('category', TRUE),
+        'name'      => trim((string)$this->input->post('name', TRUE)),
+        'specialty' => trim((string)$this->input->post('specialty', TRUE)),
+        'category'  => $category,
         'status'    => $this->input->post('status', TRUE) ?: 'active',
         'photo'     => $uploaded_photo
       );
 
       if ($id) {
-        $this->Doctor_model->update_doctor($id, $data);
-        $this->session->set_flashdata('success', 'Data dokter berhasil diperbarui.');
+        if ($this->Doctor_model->update_doctor($id, $data)) {
+          $this->session->set_flashdata('success', 'Data dokter berhasil diperbarui.');
+        } else {
+          $this->session->set_flashdata('error', 'Gagal memperbarui data dokter.');
+        }
       }
     }
 
@@ -192,18 +209,22 @@ class Admin extends CI_Controller {
     $this->_check_auth();
 
     if ($this->input->post()) {
-      $name = $this->input->post('name', TRUE);
-      $slug = $this->input->post('slug', TRUE) ?: strtolower(str_replace(' ', '-', $name));
-      $description = $this->input->post('description', TRUE);
+      $name = trim((string)$this->input->post('name', TRUE));
+      $raw_slug = $this->input->post('slug', TRUE);
+      $description = trim((string)$this->input->post('description', TRUE));
 
-      if (!empty($name)) {
+      if ($name !== '') {
+        $slug = $this->Doctor_category_model->sanitize_slug($raw_slug, $name);
         $data = array(
           'name' => $name,
           'slug' => $slug,
           'description' => $description
         );
-        $this->Doctor_category_model->insert_category($data);
-        $this->session->set_flashdata('success', 'Kategori spesialis baru berhasil ditambahkan.');
+        if ($this->Doctor_category_model->insert_category($data)) {
+          $this->session->set_flashdata('success', 'Kategori spesialis baru berhasil ditambahkan.');
+        } else {
+          $this->session->set_flashdata('error', 'Gagal menambahkan kategori spesialis.');
+        }
       }
     }
 
@@ -215,18 +236,26 @@ class Admin extends CI_Controller {
 
     if ($this->input->post()) {
       $id = (int)$this->input->post('id', TRUE);
-      $name = $this->input->post('name', TRUE);
-      $slug = $this->input->post('slug', TRUE) ?: strtolower(str_replace(' ', '-', $name));
-      $description = $this->input->post('description', TRUE);
+      $name = trim((string)$this->input->post('name', TRUE));
+      $raw_slug = $this->input->post('slug', TRUE);
+      $description = trim((string)$this->input->post('description', TRUE));
 
-      if ($id && !empty($name)) {
+      if ($id && $name !== '') {
+        $old_category = $this->Doctor_category_model->get_category_by_id($id);
+        $slug = $this->Doctor_category_model->sanitize_slug($raw_slug, $name, $id);
         $data = array(
           'name' => $name,
           'slug' => $slug,
           'description' => $description
         );
-        $this->Doctor_category_model->update_category($id, $data);
-        $this->session->set_flashdata('success', 'Kategori spesialis berhasil diperbarui.');
+        if ($this->Doctor_category_model->update_category($id, $data)) {
+          if (!empty($old_category['slug']) && $old_category['slug'] !== $slug) {
+            $this->Doctor_model->update_doctors_category_slug($old_category['slug'], $slug);
+          }
+          $this->session->set_flashdata('success', 'Kategori spesialis berhasil diperbarui.');
+        } else {
+          $this->session->set_flashdata('error', 'Gagal memperbarui kategori spesialis.');
+        }
       }
     }
 
@@ -605,12 +634,13 @@ class Admin extends CI_Controller {
 
   public function article_upload_image() {
     $this->_check_auth();
+    @set_time_limit(0);
 
     if (isset($_FILES['file']) && $_FILES['file']['error'] === UPLOAD_ERR_OK) {
       $file_tmp  = $_FILES['file']['tmp_name'];
       $file_name = $_FILES['file']['name'];
       $file_ext  = strtolower(pathinfo($file_name, PATHINFO_EXTENSION));
-      $allowed   = ['jpg', 'jpeg', 'png', 'webp', 'gif'];
+      $allowed   = ['jpg', 'jpeg', 'png', 'webp', 'gif', 'bmp', 'jfif', 'avif'];
 
       if (in_array($file_ext, $allowed)) {
         $upload_dir = FCPATH . 'assets/images/uploads/';
@@ -626,7 +656,7 @@ class Admin extends CI_Controller {
     }
 
     $this->output->set_status_header(400);
-    echo json_encode(['error' => 'Gagal mengunggah gambar. Pastikan format JPG, PNG, atau WebP.']);
+    echo json_encode(['error' => 'Gagal mengunggah gambar. Pastikan format gambar valid (JPG, PNG, WebP, GIF, BMP, AVIF).']);
   }
 
   /* -------------------------------------------------------------------------
@@ -740,26 +770,30 @@ class Admin extends CI_Controller {
     redirect('admin/appointments');
   }
 
-  /* Helper File Upload Function (Native PHP zero-dependency file upload handler) */
+  /* Helper File Upload Function (Native PHP original-quality file upload handler without size cap) */
   private function _upload_file($field_name, $default_path = 'assets/images/service_usg4d.png') {
-    if (isset($_FILES[$field_name]) && $_FILES[$field_name]['error'] === UPLOAD_ERR_OK && !empty($_FILES[$field_name]['name'])) {
-      $file_tmp  = $_FILES[$field_name]['tmp_name'];
-      $file_name = $_FILES[$field_name]['name'];
-      $file_ext  = strtolower(pathinfo($file_name, PATHINFO_EXTENSION));
+    @set_time_limit(0);
 
-      $allowed_exts = array('jpg', 'jpeg', 'png', 'webp', 'gif');
+    if (isset($_FILES[$field_name]) && !empty($_FILES[$field_name]['name'])) {
+      if ($_FILES[$field_name]['error'] === UPLOAD_ERR_OK) {
+        $file_tmp  = $_FILES[$field_name]['tmp_name'];
+        $file_name = $_FILES[$field_name]['name'];
+        $file_ext  = strtolower(pathinfo($file_name, PATHINFO_EXTENSION));
 
-      if (in_array($file_ext, $allowed_exts)) {
-        $upload_dir = FCPATH . 'assets/images/uploads/';
-        if (!is_dir($upload_dir)) {
-          mkdir($upload_dir, 0777, TRUE);
-        }
+        $allowed_exts = array('jpg', 'jpeg', 'png', 'webp', 'gif', 'bmp', 'jfif', 'avif');
 
-        $new_filename = time() . '_' . rand(1000, 9999) . '.' . $file_ext;
-        $target_path  = $upload_dir . $new_filename;
+        if (in_array($file_ext, $allowed_exts)) {
+          $upload_dir = FCPATH . 'assets/images/uploads/';
+          if (!is_dir($upload_dir)) {
+            mkdir($upload_dir, 0777, TRUE);
+          }
 
-        if (move_uploaded_file($file_tmp, $target_path)) {
-          return 'assets/images/uploads/' . $new_filename;
+          $new_filename = time() . '_' . rand(1000, 9999) . '.' . $file_ext;
+          $target_path  = $upload_dir . $new_filename;
+
+          if (move_uploaded_file($file_tmp, $target_path)) {
+            return 'assets/images/uploads/' . $new_filename;
+          }
         }
       }
     }

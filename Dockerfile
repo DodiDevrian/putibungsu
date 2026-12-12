@@ -34,10 +34,11 @@ RUN echo '<Directory /var/www/html>' > /etc/apache2/conf-available/codeigniter.c
 
 # Configure PHP runtime settings
 RUN echo 'date.timezone = "Asia/Jakarta"' > /usr/local/etc/php/conf.d/custom-php.ini \
-    && echo 'upload_max_filesize = 32M' >> /usr/local/etc/php/conf.d/custom-php.ini \
-    && echo 'post_max_size = 40M' >> /usr/local/etc/php/conf.d/custom-php.ini \
-    && echo 'memory_limit = 256M' >> /usr/local/etc/php/conf.d/custom-php.ini \
-    && echo 'max_execution_time = 120' >> /usr/local/etc/php/conf.d/custom-php.ini \
+    && echo 'upload_max_filesize = 1024M' >> /usr/local/etc/php/conf.d/custom-php.ini \
+    && echo 'post_max_size = 0' >> /usr/local/etc/php/conf.d/custom-php.ini \
+    && echo 'memory_limit = 512M' >> /usr/local/etc/php/conf.d/custom-php.ini \
+    && echo 'max_execution_time = 300' >> /usr/local/etc/php/conf.d/custom-php.ini \
+    && echo 'max_input_time = 300' >> /usr/local/etc/php/conf.d/custom-php.ini \
     && echo 'display_errors = Off' >> /usr/local/etc/php/conf.d/custom-php.ini \
     && echo 'log_errors = On' >> /usr/local/etc/php/conf.d/custom-php.ini
 

@@ -58,14 +58,21 @@
           <div class="col-12 col-sm-6 col-lg-4 gallery-admin-item" data-category="<?php echo html_escape($item['category']); ?>">
             <div class="admin-card overflow-hidden h-100 p-0 hover-card-up">
               <div style="height: 200px; overflow: hidden;" class="position-relative">
-                <img src="<?php echo base_url($item['photo']); ?>" alt="<?php echo html_escape($item['title']); ?>" style="width: 100%; height: 100%; object-fit: cover;">
+                <a href="<?php echo base_url($item['photo']); ?>" target="_blank" class="d-block w-100 h-100" title="Klik untuk lihat file foto original">
+                  <img src="<?php echo base_url($item['photo']); ?>" alt="<?php echo html_escape($item['title']); ?>" style="width: 100%; height: 100%; object-fit: cover;">
+                </a>
                 <span class="position-absolute top-0 start-0 m-3 badge bg-primary shadow-sm"><?php echo strtoupper(html_escape($item['category'])); ?></span>
               </div>
               <div class="p-3 d-flex flex-column justify-content-between">
                 <h6 class="fw-bold text-primary-dark mb-3"><?php echo html_escape($item['title']); ?></h6>
-                <a href="<?php echo site_url('admin/gallery_delete/' . $item['id']); ?>" class="btn btn-sm btn-outline-danger w-100 rounded-pill" onclick="return confirm('Hapus foto ini?');">
-                  <i class="bi bi-trash-fill me-1"></i> Hapus Foto
-                </a>
+                <div class="d-flex gap-2">
+                  <a href="<?php echo base_url($item['photo']); ?>" target="_blank" class="btn btn-sm btn-outline-primary flex-grow-1 rounded-pill">
+                    <i class="bi bi-box-arrow-up-right me-1"></i> Lihat Original
+                  </a>
+                  <a href="<?php echo site_url('admin/gallery_delete/' . $item['id']); ?>" class="btn btn-sm btn-outline-danger rounded-pill px-3" onclick="return confirm('Hapus foto ini?');">
+                    <i class="bi bi-trash-fill"></i>
+                  </a>
+                </div>
               </div>
             </div>
           </div>
@@ -110,7 +117,7 @@
           <div class="mb-3">
             <label class="form-label fw-semibold">Pilih File Foto Gambar <span class="text-danger">*</span></label>
             <input type="file" class="form-control rounded-3" name="photo" accept="image/*" required>
-            <div class="form-text">Format: JPG, PNG, WEBP. Maksimal 5MB.</div>
+            <div class="form-text">Format: JPG, PNG, WEBP, GIF, BMP, AVIF. Tanpa batas ukuran file (kualitas original).</div>
           </div>
         </div>
         <div class="modal-footer border-0 px-4 pb-4">

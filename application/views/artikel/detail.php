@@ -96,7 +96,7 @@
               </div>
               <div class="small text-muted">
                 <strong class="text-dark d-block mb-1">Catatan Medis & Edukasi:</strong>
-                Informasi dalam artikel ini dipublikasikan semata-mata untuk tujuan edukasi kesehatan dan tidak dimaksudkan untuk menggantikan diagnosis, pemeriksaan medis langsung, maupun rencana perawatan dari dokter spesialis Anda. Apabila Anda atau si kecil mengalami gejala atau kondisi kesehatan tertentu, segeralah berkonsultasi langsung ke poliklinik atau IGD RSIA PUTI BUNGSU.
+                Informasi dalam artikel ini dipublikasikan semata-mata untuk tujuan edukasi kesehatan dan tidak dimaksudkan untuk menggantikan diagnosis, pemeriksaan medis langsung, maupun rencana perawatan dari dokter spesialis Anda. Apabila Anda atau si kecil mengalami gejala atau kondisi kesehatan tertentu, segeralah berkonsultasi langsung ke poliklinik atau UGD RSIA PUTI BUNGSU.
               </div>
             </div>
 

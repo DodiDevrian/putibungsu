@@ -10,10 +10,10 @@
             <?php echo html_escape($about['p1'] ?? 'Rumah Sakit Ibu dan Anak terpercaya dengan standar pelayanan kesehatan profesional, hangat, dan aman.'); ?>
           </p>
           <div class="d-flex gap-2 mt-3">
-            <a href="#" class="social-icon-btn" aria-label="Facebook"><i class="bi bi-facebook"></i></a>
-            <a href="#" class="social-icon-btn" aria-label="Instagram"><i class="bi bi-instagram"></i></a>
-            <a href="#" class="social-icon-btn" aria-label="YouTube"><i class="bi bi-youtube"></i></a>
-            <a href="https://wa.me/6281234567890" target="_blank" class="social-icon-btn" aria-label="WhatsApp"><i class="bi bi-whatsapp"></i></a>
+            <a target="_blank" href="https://www.facebook.com/rsia.bungsu/" class="social-icon-btn" aria-label="Facebook"><i class="bi bi-facebook"></i></a>
+            <a target="_blank" href="https://www.instagram.com/rsiaputi/" class="social-icon-btn" aria-label="Instagram"><i class="bi bi-instagram"></i></a>
+            <a target="_blank" href="https://www.youtube.com/@putibungsutv7720" class="social-icon-btn" aria-label="YouTube"><i class="bi bi-youtube"></i></a>
+            <a target="_blank" href="https://wa.me/628117911729" class="social-icon-btn" aria-label="WhatsApp"><i class="bi bi-whatsapp"></i></a>
           </div>
         </div>
 
@@ -37,7 +37,7 @@
             <li><a href="<?php echo site_url('fasilitas#layanan-unggulan'); ?>"><i class="bi bi-check2 me-1 text-accent"></i> Baby Spa & Hydrotherapy</a></li>
             <li><a href="<?php echo site_url('fasilitas#layanan-unggulan'); ?>"><i class="bi bi-check2 me-1 text-accent"></i> Prenatal Yoga & Senam Hamil</a></li>
             <li><a href="<?php echo site_url('fasilitas#rawat-inap'); ?>"><i class="bi bi-check2 me-1 text-accent"></i> Kamar Perawatan VIP</a></li>
-            <li><a href="<?php echo site_url('fasilitas#layanan-24jam'); ?>"><i class="bi bi-check2 me-1 text-accent"></i> IGD & Ambulans 24 Jam</a></li>
+            <li><a href="<?php echo site_url('fasilitas#layanan-24jam'); ?>"><i class="bi bi-check2 me-1 text-accent"></i> UGD & Ambulans 24 Jam</a></li>
           </ul>
         </div>
 
@@ -120,6 +120,7 @@
                   <option value="Prenatal Yoga & Senam Hamil">Prenatal Yoga & Senam Hamil</option>
                   <option value="Poli Gigi & Mulut">Poli Gigi & Mulut</option>
                   <option value="Poli Umum & Medical Checkup">Poli Umum & Medical Checkup</option>
+                  <option value="Layanan Radiologi & Diagnostik">Layanan Radiologi & Diagnostik</option>
                   <option value="Layanan Persalinan & Rawat Inap">Layanan Persalinan & Rawat Inap</option>
                 </select>
               </div>
@@ -149,12 +150,37 @@
     </div>
   </div>
 
+  <!-- Modal View Foto Dokter Spesialis -->
+  <div class="modal fade" id="modalDoctorPhoto" tabindex="-1" aria-labelledby="doctorPhotoModalName" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered" style="max-width: 480px;">
+      <div class="modal-content rounded-4 border-0 shadow-lg overflow-hidden">
+        <div class="modal-header border-0 pb-2 pt-3 px-4 d-flex align-items-start justify-content-between gap-2">
+          <div class="overflow-hidden">
+            <h5 class="modal-title fw-bold text-primary-dark mb-1" id="doctorPhotoModalName">Foto Dokter</h5>
+            <div class="doctor-spec small" id="doctorPhotoModalSpecWrap">
+              <i class="bi bi-patch-check-fill me-1"></i><span id="doctorPhotoModalSpec"></span>
+            </div>
+          </div>
+          <button type="button" class="btn-close mt-1 flex-shrink-0" data-bs-dismiss="modal" aria-label="Tutup"></button>
+        </div>
+        <div class="modal-body px-4 py-2 text-center">
+          <div class="rounded-4 overflow-hidden bg-light border d-flex align-items-center justify-content-center" style="min-height: 260px;">
+            <img id="doctorPhotoModalImg" src="" alt="" class="img-fluid w-100" style="max-height: 70vh; object-fit: contain;">
+          </div>
+        </div>
+        <div class="modal-footer border-0 px-4 pb-3 pt-2 d-flex justify-content-end align-items-center">
+          <button type="button" class="btn btn-sm btn-secondary rounded-pill px-4" data-bs-dismiss="modal">Tutup</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
   <!-- Bootstrap 5 JS Bundle -->
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
   <!-- Swiper.js Bundle -->
   <script src="https://cdn.jsdelivr.net/npm/swiper@10/swiper-bundle.min.min.js"></script>
   <!-- Custom JS -->
-  <script src="<?php echo base_url('assets/js/main.js'); ?>"></script>
+  <script src="<?php echo base_url('assets/js/main.js?v=' . (file_exists(FCPATH . 'assets/js/main.js') ? filemtime(FCPATH . 'assets/js/main.js') : '1')); ?>"></script>
   <script>
     // Handle Registration Modal AJAX submission
     const formReg = document.getElementById('formRegistration');

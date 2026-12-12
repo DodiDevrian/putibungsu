@@ -5,6 +5,23 @@ class Doctor_model extends CI_Model {
 
   public function __construct() {
     parent::__construct();
+    $this->_ensure_category_column_varchar();
+  }
+
+  /**
+   * Auto-migrate legacy ENUM('sp-og','sp-a') column on doctors.category to VARCHAR(100)
+   * so newly created specialist categories can be assigned without truncation.
+   */
+  private function _ensure_category_column_varchar() {
+    if ($this->db && $this->db->conn_id) {
+      $col_query = @$this->db->query("SHOW COLUMNS FROM `doctors` LIKE 'category'");
+      if ($col_query && $col_query->num_rows() > 0) {
+        $col = $col_query->row_array();
+        if (isset($col['Type']) && stripos($col['Type'], 'enum') !== false) {
+          @$this->db->query("ALTER TABLE `doctors` MODIFY `category` VARCHAR(100) NOT NULL DEFAULT 'sp-og'");
+        }
+      }
+    }
   }
 
   /**
@@ -108,17 +125,30 @@ class Doctor_model extends CI_Model {
    */
   public function insert_doctor($data, $days = '', $time_slot = '') {
     if ($this->db && $this->db->conn_id) {
-      $this->db->insert('doctors', $data);
-      $doctor_id = $this->db->conn_id->insert_id ?? 1;
+      if (!$this->db->insert('doctors', $data)) {
+        return false;
+      }
+      $doctor_id = (int)$this->db->insert_id();
 
-      if (!empty($days) && !empty($time_slot)) {
+      if ($doctor_id > 0 && !empty($days) && !empty($time_slot)) {
         $this->db->insert('doctor_schedules', array(
           'doctor_id' => $doctor_id,
           'days' => $days,
           'time_slot' => $time_slot
         ));
       }
-      return $doctor_id;
+      return $doctor_id > 0 ? $doctor_id : true;
+    }
+    return true;
+  }
+
+  /**
+   * Cascade category slug rename to doctors using the previous slug
+   */
+  public function update_doctors_category_slug($old_slug, $new_slug) {
+    if ($this->db && $this->db->conn_id && $old_slug !== '' && $new_slug !== '' && $old_slug !== $new_slug) {
+      $this->db->where('category', $old_slug);
+      return $this->db->update('doctors', array('category' => $new_slug));
     }
     return true;
   }

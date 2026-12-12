@@ -93,7 +93,7 @@
               <div class="col-4">
                 <div class="p-2 rounded-3 bg-white bg-opacity-10">
                   <div class="fw-extrabold fs-5 mb-0 text-white">24/7</div>
-                  <div class="text-white text-opacity-75" style="font-size: 0.68rem;">IGD & Ambulans</div>
+                  <div class="text-white text-opacity-75" style="font-size: 0.68rem;">UGD & Ambulans</div>
                 </div>
               </div>
             </div>

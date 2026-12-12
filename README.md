@@ -8,7 +8,7 @@ Website profil resmi dan Content Management System (CMS) untuk **Rumah Sakit Ibu
 
 ### 1. Website Publik (Landing Page)
 - **Hero & Profil:** Profil rumah sakit, visi, misi, nilai perusahaan, dan call-to-action (CTA) darurat 24 jam.
-- **Fasilitas & Pelayanan:** Penjelasan komprehensif layanan unggulan (USG 4D Real-Time, Baby Spa, Senam Hamil/Prenatal Yoga), rawat jalan, rawat inap VIP, dan IGD 24/7.
+- **Fasilitas & Pelayanan:** Penjelasan komprehensif layanan unggulan (USG 4D Real-Time, Baby Spa, Senam Hamil/Prenatal Yoga), rawat jalan, rawat inap VIP, dan UGD 24/7.
 - **Jadwal Dokter Spesialis:** Filter interaktif jadwal dokter spesialis kandungan (Sp.OG), spesialis anak (Sp.A), dan dokter umum.
 - **Alur Pendaftaran Pasien:** Panduan visual step-by-step alur pasien BPJS dan Pasien Umum.
 - **Pendaftaran Online & Janji Temu Pasien:** Modal formulir registrasi online (`#modalRegistration`) yang otomatis tersimpan ke database dan mengarahkan konfirmasi ke WhatsApp Customer Care resmi RSIA Puti Bungsu.
@@ -21,7 +21,7 @@ Website profil resmi dan Content Management System (CMS) untuk **Rumah Sakit Ibu
 - **SEO & Sitemaps:** Meta tag Open Graph dinamis, robots.txt, dan XML sitemap otomatis (`/sitemap.xml`).
 
 ### 2. Admin Content Management System (CMS)
-- **Dashboard Ikhtisar:** Desain modern dengan live digital clock WIB, status keamanan authorized admin, counter metrik cepat (Dokter Aktif, Artikel Terbit, IGD Siaga), dan daftar artikel terbaru.
+- **Dashboard Ikhtisar:** Desain modern dengan live digital clock WIB, status keamanan authorized admin, counter metrik cepat (Dokter Aktif, Artikel Terbit, UGD Siaga), dan daftar artikel terbaru.
 - **Manajemen Dokter & Jadwal:** CRUD data dokter, kategori spesialisasi, dan slot hari/jam praktik.
 - **Manajemen Fasilitas & Layanan:** Pengelolaan daftar fasilitas medis dan fasilitas umum rumah sakit.
 - **Manajemen Dokumentasi & Galeri:** Unggah dan kelola foto kegiatan/fasilitas.

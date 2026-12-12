@@ -90,20 +90,6 @@
         <?php endif; ?>
       </div>
 
-      <!-- Callout Banner -->
-      <div class="emergency-banner mt-5 text-center d-flex flex-column align-items-center justify-content-center p-5">
-        <span class="badge bg-warning text-dark fw-bold mb-3 px-3 py-2"><i class="bi bi-camera-fill me-1"></i> RSIA PUTI BUNGSU</span>
-        <h3 class="fw-bold text-white mb-2">Ingin Informasi Layanan Lebih Lanjut?</h3>
-        <p class="text-white-50 mb-4" style="max-width: 600px;">
-          Konsultasikan kebutuhan perawatan kesehatan kebidanan & anak Anda secara langsung bersama tim medis profesional kami.
-        </p>
-        <div class="d-flex flex-wrap gap-3 justify-content-center">
-          <button class="btn btn-light btn-lg rounded-pill fw-bold text-primary px-5 py-3 shadow-sm" data-bs-toggle="modal" data-bs-target="#modalRegistration">
-            <i class="bi bi-calendar2-check-fill me-2 text-primary"></i> Buat Janji Dokter Online
-          </button>
-        </div>
-      </div>
-
     </div>
   </section>
 
@@ -111,9 +97,14 @@
   <div class="modal fade" id="modalLightbox" tabindex="-1" aria-hidden="true">
     <div class="modal-dialog modal-dialog-centered modal-lg">
       <div class="modal-content bg-dark border-0 rounded-4 overflow-hidden shadow-lg">
-        <div class="modal-header border-0 bg-transparent text-white p-3">
-          <h5 id="lightboxTitle" class="modal-title fw-bold text-white fs-6"></h5>
-          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+        <div class="modal-header border-0 bg-transparent text-white p-3 d-flex align-items-center justify-content-between gap-2">
+          <h5 id="lightboxTitle" class="modal-title fw-bold text-white fs-6 mb-0"></h5>
+          <div class="d-flex align-items-center gap-2 ms-auto">
+            <a id="lightboxOriginalLink" href="#" target="_blank" class="btn btn-sm btn-outline-light rounded-pill px-3">
+              <i class="bi bi-box-arrow-up-right me-1"></i> Lihat Original
+            </a>
+            <button type="button" class="btn-close btn-close-white m-0" data-bs-dismiss="modal" aria-label="Close"></button>
+          </div>
         </div>
         <div class="modal-body p-0 text-center bg-black position-relative">
           <img src="" id="lightboxImg" class="img-fluid" alt="Preview Foto Dokumentasi" style="max-height: 80vh; width: 100%; object-fit: contain;">

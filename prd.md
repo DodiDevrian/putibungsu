@@ -285,7 +285,7 @@ Informasi:
 
 Menampilkan:
 
-- IGD
+- UGD
 - Ambulance
 - Persalinan
 - Apotek

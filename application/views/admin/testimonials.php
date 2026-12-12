@@ -42,7 +42,9 @@
               <?php foreach ($testimonials as $testi): ?>
                 <tr>
                   <td class="ps-3">
-                    <img src="<?php echo base_url($testi['avatar']); ?>" alt="<?php echo html_escape($testi['name']); ?>" class="rounded-circle shadow-sm" style="width: 44px; height: 44px; object-fit: cover;">
+                    <a href="<?php echo base_url($testi['avatar']); ?>" target="_blank" title="Lihat file foto original">
+                      <img src="<?php echo base_url($testi['avatar']); ?>" alt="<?php echo html_escape($testi['name']); ?>" class="rounded-circle shadow-sm" style="width: 44px; height: 44px; object-fit: cover;">
+                    </a>
                   </td>
                   <td class="fw-bold text-primary-dark"><?php echo html_escape($testi['name']); ?></td>
                   <td><span class="badge bg-soft-primary text-primary"><?php echo html_escape($testi['role']); ?></span></td>
@@ -116,7 +118,7 @@
           <div class="mb-3">
             <label class="form-label fw-semibold">Pilih Foto Avatar Pasien <span class="text-danger">*</span></label>
             <input type="file" class="form-control rounded-3" name="avatar" accept="image/*" required>
-            <div class="form-text">Format: JPG, PNG, WEBP. Maksimal 5MB.</div>
+            <div class="form-text">Format: JPG, PNG, WEBP, GIF, BMP, AVIF. Tanpa batas ukuran file (kualitas original).</div>
           </div>
         </div>
         <div class="modal-footer border-0 px-4 pb-4">
@@ -166,10 +168,13 @@
             <label class="form-label fw-semibold">Foto Avatar Pasien</label>
             <div class="d-flex align-items-center gap-3 mb-2 p-2 border rounded-3 bg-light">
               <img id="editTestimonialAvatarPreview" src="<?php echo base_url('assets/images/doctor_annisa.png'); ?>" alt="Avatar Pasien" class="rounded-circle shadow-sm" style="width: 48px; height: 48px; object-fit: cover;">
-              <div class="small text-muted">Avatar saat ini. Unggah file baru jika ingin menggantinya.</div>
+              <div>
+                <div class="small text-muted">Avatar saat ini. Unggah file baru jika ingin menggantinya.</div>
+                <a id="editTestimonialAvatarOriginalLink" href="<?php echo base_url('assets/images/doctor_annisa.png'); ?>" target="_blank" class="small text-primary fw-semibold text-decoration-none"><i class="bi bi-box-arrow-up-right me-1"></i>Lihat File Original</a>
+              </div>
             </div>
             <input type="file" class="form-control rounded-3" name="avatar" id="editTestimonialAvatar" accept="image/*">
-            <div class="form-text">Biarkan kosong jika tidak ingin mengubah avatar. Format: JPG, PNG, WEBP. Maksimal 5MB.</div>
+            <div class="form-text">Biarkan kosong jika tidak ingin mengubah avatar. Format: JPG, PNG, WEBP, GIF, BMP, AVIF. Tanpa batas ukuran file (kualitas original).</div>
           </div>
         </div>
         <div class="modal-footer border-0 px-4 pb-4">
@@ -197,8 +202,12 @@ document.addEventListener('DOMContentLoaded', function() {
 
         const avatarUrl = trigger.getAttribute('data-avatar-url');
         const preview = document.getElementById('editTestimonialAvatarPreview');
+        const origLink = document.getElementById('editTestimonialAvatarOriginalLink');
         if (preview && avatarUrl) {
           preview.src = avatarUrl;
+        }
+        if (origLink && avatarUrl) {
+          origLink.href = avatarUrl;
         }
 
         const avatarInput = document.getElementById('editTestimonialAvatar');
@@ -212,14 +221,15 @@ document.addEventListener('DOMContentLoaded', function() {
     if (avatarInput) {
       avatarInput.addEventListener('change', function() {
         if (this.files && this.files[0]) {
-          const reader = new FileReader();
-          reader.onload = function(e) {
-            const preview = document.getElementById('editTestimonialAvatarPreview');
-            if (preview) {
-              preview.src = e.target.result;
-            }
-          };
-          reader.readAsDataURL(this.files[0]);
+          const fileUrl = URL.createObjectURL(this.files[0]);
+          const preview = document.getElementById('editTestimonialAvatarPreview');
+          const origLink = document.getElementById('editTestimonialAvatarOriginalLink');
+          if (preview) {
+            preview.src = fileUrl;
+          }
+          if (origLink) {
+            origLink.href = fileUrl;
+          }
         }
       });
     }

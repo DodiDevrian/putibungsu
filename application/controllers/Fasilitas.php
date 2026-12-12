@@ -16,6 +16,7 @@ class Fasilitas extends CI_Controller {
     $data['unggulan'] = $this->Facility_model->get_facilities('unggulan');
     $data['rawat_jalan'] = $this->Facility_model->get_facilities('rawat-jalan');
     $data['rawat_inap'] = $this->Facility_model->get_facilities('rawat-inap');
+    $data['radiologi'] = $this->Facility_model->get_facilities('radiologi');
     $data['layanan_24jam'] = $this->Facility_model->get_facilities('24jam');
     $data['about'] = $this->About_model->get_about_info();
 

@@ -24,7 +24,7 @@
             </div>
             <div class="d-flex align-items-center gap-2">
               <i class="bi bi-clock-history text-primary fs-4"></i>
-              <span class="small text-muted fw-semibold">Layanan IGD 24 Jam</span>
+              <span class="small text-muted fw-semibold">Layanan UGD 24 Jam</span>
             </div>
           </div>
         </div>
@@ -69,7 +69,7 @@
         <div class="col-6 col-md-3">
           <div class="stats-card">
             <div class="stats-number">24/7</div>
-            <div class="stats-label">IGD & Ambulans Siaga</div>
+            <div class="stats-label">UGD & Ambulans Siaga</div>
           </div>
         </div>
         <div class="col-6 col-md-3">
@@ -134,7 +134,17 @@
             <div class="col-md-6">
               <div class="doctor-card">
                 <div class="doctor-header">
-                  <img src="<?php echo base_url($doc['photo']); ?>" alt="<?php echo html_escape($doc['name']); ?>" class="doctor-avatar">
+                  <button type="button"
+                          class="doctor-avatar-btn"
+                          data-bs-toggle="modal"
+                          data-bs-target="#modalDoctorPhoto"
+                          data-doctor-photo="<?php echo base_url($doc['photo']); ?>"
+                          data-doctor-name="<?php echo html_escape($doc['name']); ?>"
+                          data-doctor-specialty="<?php echo html_escape($doc['specialty']); ?>"
+                          title="Klik untuk melihat foto <?php echo html_escape($doc['name']); ?>"
+                          aria-label="Lihat foto <?php echo html_escape($doc['name']); ?>">
+                    <img src="<?php echo base_url($doc['photo']); ?>" alt="<?php echo html_escape($doc['name']); ?>" class="doctor-avatar" width="96" height="96" loading="lazy">
+                  </button>
                   <div class="doctor-info">
                     <h5><?php echo html_escape($doc['name']); ?></h5>
                     <div class="doctor-spec"><i class="bi bi-patch-check-fill me-1"></i> <?php echo html_escape($doc['specialty']); ?></div>
@@ -226,7 +236,7 @@
                   </a>
                   <?php if (!empty($l_art['category_name'])): ?>
                     <a href="<?php echo site_url('artikel?kategori=' . urlencode($l_art['category_slug'])); ?>" 
-                       class="position-absolute top-3 start-3 badge bg-primary text-white rounded-pill px-3 py-1 shadow-sm text-decoration-none fw-semibold">
+                       class="position-absolute top-0 start-0 m-3 badge bg-primary text-white rounded-pill px-3 py-1 shadow-sm text-decoration-none fw-semibold article-card-badge">
                       <?php echo html_escape($l_art['category_name']); ?>
                     </a>
                   <?php endif; ?>
@@ -264,14 +274,14 @@
         <div>
           <span class="badge bg-warning text-dark fw-bold mb-2"><i class="bi bi-exclamation-triangle-fill me-1"></i> Gawat Darurat Kebidanan & Anak</span>
           <h3 class="fw-bold text-white mb-1">Butuh Bantuan Medis Darurat Segera?</h3>
-          <p class="text-white-50 mb-0">Tim IGD dan Armada Ambulans RSIA PUTI BUNGSU bersiap 24 jam nonstop melayani Anda.</p>
+          <p class="text-white-50 mb-0">Tim UGD dan Armada Ambulans RSIA PUTI BUNGSU bersiap 24 jam nonstop melayani Anda.</p>
         </div>
         <div class="d-flex flex-wrap gap-3">
           <a href="tel:0751123456" class="btn btn-light btn-lg rounded-pill fw-bold text-primary px-4">
             <i class="bi bi-telephone-fill me-2 text-danger"></i> (0751) 123456
           </a>
           <a href="https://wa.me/6281234567890" target="_blank" class="btn btn-success btn-lg rounded-pill fw-bold px-4">
-            <i class="bi bi-whatsapp me-2"></i> WhatsApp IGD 24 Jam
+            <i class="bi bi-whatsapp me-2"></i> WhatsApp UGD 24 Jam
           </a>
         </div>
       </div>

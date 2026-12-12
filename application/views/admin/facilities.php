@@ -8,7 +8,7 @@
       </button>
       <div class="overflow-hidden">
         <h4 class="fw-bold text-primary-dark mb-0 fs-5 fs-sm-4 text-truncate">Fasilitas & Pelayanan</h4>
-        <p class="small text-muted mb-0 d-none d-sm-block">Kelola fasilitas kebidanan, poliklinik, kamar inap, dan IGD 24 Jam.</p>
+        <p class="small text-muted mb-0 d-none d-sm-block">Kelola fasilitas kebidanan, poliklinik, kamar inap, dan UGD 24 Jam.</p>
       </div>
     </div>
     <button class="btn btn-primary-custom btn-sm rounded-pill px-3 flex-shrink-0 align-self-start align-self-sm-center" data-bs-toggle="modal" data-bs-target="#modalAddFacility">
@@ -42,7 +42,9 @@
               <?php foreach ($facilities as $item): ?>
                 <tr>
                   <td class="ps-3">
-                    <img src="<?php echo base_url($item['photo']); ?>" alt="<?php echo html_escape($item['title']); ?>" class="rounded-3 shadow-sm" style="width: 56px; height: 42px; object-fit: cover;">
+                    <a href="<?php echo base_url($item['photo']); ?>" target="_blank" title="Lihat file foto original">
+                      <img src="<?php echo base_url($item['photo']); ?>" alt="<?php echo html_escape($item['title']); ?>" class="rounded-3 shadow-sm" style="width: 56px; height: 42px; object-fit: cover;">
+                    </a>
                   </td>
                   <td class="fw-bold text-primary-dark"><?php echo html_escape($item['title']); ?></td>
                   <td><span class="badge bg-secondary"><?php echo html_escape($item['tag']); ?></span></td>
@@ -103,6 +105,7 @@
               <option value="unggulan">Layanan Unggulan</option>
               <option value="rawat-jalan">Rawat Jalan (Poli)</option>
               <option value="rawat-inap">Rawat Inap</option>
+              <option value="radiologi">Radiologi</option>
               <option value="24jam">Layanan 24 Jam</option>
             </select>
           </div>
@@ -113,7 +116,7 @@
           <div class="mb-3">
             <label class="form-label fw-semibold">Pilih File Foto Fasilitas <span class="text-danger">*</span></label>
             <input type="file" class="form-control rounded-3" name="photo" accept="image/*" required>
-            <div class="form-text">Format: JPG, PNG, WEBP. Maksimal 5MB.</div>
+            <div class="form-text">Format: JPG, PNG, WEBP, GIF, BMP, AVIF. Tanpa batas ukuran file (kualitas original).</div>
           </div>
         </div>
         <div class="modal-footer border-0 px-4 pb-4">
@@ -151,6 +154,7 @@
               <option value="unggulan">Layanan Unggulan</option>
               <option value="rawat-jalan">Rawat Jalan (Poli)</option>
               <option value="rawat-inap">Rawat Inap</option>
+              <option value="radiologi">Radiologi</option>
               <option value="24jam">Layanan 24 Jam</option>
             </select>
           </div>
@@ -162,10 +166,13 @@
             <label class="form-label fw-semibold">Foto Fasilitas</label>
             <div class="d-flex align-items-center gap-3 mb-2 p-2 border rounded-3 bg-light">
               <img id="editFacilityPhotoPreview" src="<?php echo base_url('assets/images/service_usg4d.png'); ?>" alt="Foto Fasilitas" class="rounded-3 shadow-sm" style="width: 56px; height: 42px; object-fit: cover;">
-              <div class="small text-muted">Foto saat ini. Unggah file baru jika ingin menggantinya.</div>
+              <div>
+                <div class="small text-muted">Foto saat ini. Unggah file baru jika ingin menggantinya.</div>
+                <a id="editFacilityPhotoOriginalLink" href="<?php echo base_url('assets/images/service_usg4d.png'); ?>" target="_blank" class="small text-primary fw-semibold text-decoration-none"><i class="bi bi-box-arrow-up-right me-1"></i>Lihat File Original</a>
+              </div>
             </div>
             <input type="file" class="form-control rounded-3" name="photo" id="editFacilityPhoto" accept="image/*">
-            <div class="form-text">Biarkan kosong jika tidak ingin mengubah foto. Format: JPG, PNG, WEBP. Maksimal 5MB.</div>
+            <div class="form-text">Biarkan kosong jika tidak ingin mengubah foto. Format: JPG, PNG, WEBP, GIF, BMP, AVIF. Tanpa batas ukuran file (kualitas original).</div>
           </div>
         </div>
         <div class="modal-footer border-0 px-4 pb-4">
@@ -193,8 +200,12 @@ document.addEventListener('DOMContentLoaded', function() {
 
         const photoUrl = trigger.getAttribute('data-photo-url');
         const preview = document.getElementById('editFacilityPhotoPreview');
+        const origLink = document.getElementById('editFacilityPhotoOriginalLink');
         if (preview && photoUrl) {
           preview.src = photoUrl;
+        }
+        if (origLink && photoUrl) {
+          origLink.href = photoUrl;
         }
 
         const photoInput = document.getElementById('editFacilityPhoto');
@@ -208,14 +219,15 @@ document.addEventListener('DOMContentLoaded', function() {
     if (photoInput) {
       photoInput.addEventListener('change', function() {
         if (this.files && this.files[0]) {
-          const reader = new FileReader();
-          reader.onload = function(e) {
-            const preview = document.getElementById('editFacilityPhotoPreview');
-            if (preview) {
-              preview.src = e.target.result;
-            }
-          };
-          reader.readAsDataURL(this.files[0]);
+          const fileUrl = URL.createObjectURL(this.files[0]);
+          const preview = document.getElementById('editFacilityPhotoPreview');
+          const origLink = document.getElementById('editFacilityPhotoOriginalLink');
+          if (preview) {
+            preview.src = fileUrl;
+          }
+          if (origLink) {
+            origLink.href = fileUrl;
+          }
         }
       });
     }

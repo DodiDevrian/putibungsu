@@ -5,6 +5,23 @@ class Facility_model extends CI_Model {
 
   public function __construct() {
     parent::__construct();
+    $this->_ensure_category_column_varchar();
+  }
+
+  /**
+   * Auto-migrate legacy ENUM column on facilities.category to VARCHAR(100)
+   * so new facility categories such as 'radiologi' can be stored cleanly.
+   */
+  private function _ensure_category_column_varchar() {
+    if ($this->db && $this->db->conn_id) {
+      $col_query = @$this->db->query("SHOW COLUMNS FROM `facilities` LIKE 'category'");
+      if ($col_query && $col_query->num_rows() > 0) {
+        $col = $col_query->row_array();
+        if (isset($col['Type']) && stripos($col['Type'], 'enum') !== false) {
+          @$this->db->query("ALTER TABLE `facilities` MODIFY `category` VARCHAR(100) NOT NULL DEFAULT 'unggulan'");
+        }
+      }
+    }
   }
 
   /**

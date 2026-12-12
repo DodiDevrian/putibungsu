@@ -211,13 +211,19 @@
 
             <!-- Current Cover Preview -->
             <div class="mb-3 text-center">
+              <?php $cover_img_url = !empty($article['cover_image']) ? base_url($article['cover_image']) : base_url('assets/images/hero_mother_baby.png'); ?>
               <div class="cover-preview-box rounded-3 border overflow-hidden p-1 bg-light position-relative mb-2">
-                <img id="coverImagePreview" 
-                     src="<?php echo !empty($article['cover_image']) ? base_url($article['cover_image']) : base_url('assets/images/hero_mother_baby.png'); ?>" 
-                     alt="Cover Preview" 
-                     class="img-fluid rounded-2 object-fit-cover w-100" 
-                     style="max-height: 180px;">
+                <a id="coverOriginalImgLink" href="<?php echo $cover_img_url; ?>" target="_blank" title="Klik untuk lihat file gambar original">
+                  <img id="coverImagePreview" 
+                       src="<?php echo $cover_img_url; ?>" 
+                       alt="Cover Preview" 
+                       class="img-fluid rounded-2 object-fit-cover w-100" 
+                       style="max-height: 180px;">
+                </a>
               </div>
+              <a id="coverOriginalTextLink" href="<?php echo $cover_img_url; ?>" target="_blank" class="small text-primary fw-semibold text-decoration-none">
+                <i class="bi bi-box-arrow-up-right me-1"></i>Lihat File Original
+              </a>
             </div>
 
             <!-- Upload Input -->
@@ -229,10 +235,10 @@
                      name="cover_image" 
                      id="coverImageInput" 
                      class="form-control form-control-sm" 
-                     accept="image/png, image/jpeg, image/jpg, image/webp" 
+                     accept="image/*" 
                      <?php echo empty($article) ? 'required' : ''; ?>>
               <div class="form-text text-muted" style="font-size: 0.72rem;">
-                Format: JPG, PNG, atau WebP. Maksimal 3MB. Disarankan rasio 16:9.
+                Format: JPG, PNG, WebP, GIF, BMP, AVIF. Tanpa batas ukuran file (kualitas original). Disarankan rasio 16:9.
               </div>
             </div>
 
@@ -379,13 +385,14 @@ document.addEventListener('DOMContentLoaded', function() {
   // 4. Image Preview Handler
   const coverInput = document.getElementById('coverImageInput');
   const coverPreview = document.getElementById('coverImagePreview');
+  const coverOriginalImgLink = document.getElementById('coverOriginalImgLink');
+  const coverOriginalTextLink = document.getElementById('coverOriginalTextLink');
   coverInput.addEventListener('change', function() {
     if (this.files && this.files[0]) {
-      const reader = new FileReader();
-      reader.onload = function(e) {
-        coverPreview.src = e.target.result;
-      };
-      reader.readAsDataURL(this.files[0]);
+      const fileUrl = URL.createObjectURL(this.files[0]);
+      coverPreview.src = fileUrl;
+      if (coverOriginalImgLink) coverOriginalImgLink.href = fileUrl;
+      if (coverOriginalTextLink) coverOriginalTextLink.href = fileUrl;
     }
   });
 

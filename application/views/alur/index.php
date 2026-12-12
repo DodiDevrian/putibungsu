@@ -198,7 +198,7 @@
             </h2>
             <div id="collapseTwo" class="accordion-collapse collapse" aria-labelledby="faqTwo" data-bs-parent="#faqAccordion">
               <div class="accordion-body text-muted small pt-0 pb-4 px-4">
-                Loket Pendaftaran Poliklinik Rawat Jalan buka setiap hari <strong>Senin - Sabtu pukul 07.00 - 20.00 WIB</strong>. Sedangkan untuk Layanan Instalasi Gawat Darurat (IGD) & Pendaftaran Persalinan Darurat beroperasi <strong>24 Jam Nonstop</strong>.
+                Loket Pendaftaran Poliklinik Rawat Jalan buka setiap hari <strong>Senin - Sabtu pukul 07.00 - 20.00 WIB</strong>. Sedangkan untuk Layanan Unit Gawat Darurat (UGD) & Pendaftaran Persalinan Darurat beroperasi <strong>24 Jam Nonstop</strong>.
               </div>
             </div>
           </div>
@@ -215,20 +215,6 @@
               </div>
             </div>
           </div>
-        </div>
-      </div>
-
-      <!-- CTA Callout Banner -->
-      <div class="emergency-banner mt-5 text-center d-flex flex-column align-items-center justify-content-center p-5">
-        <span class="badge bg-warning text-dark fw-bold mb-3 px-3 py-2"><i class="bi bi-lightning-charge-fill me-1"></i> Layanan Cepat RSIA Puti Bungsu</span>
-        <h3 class="fw-bold text-white mb-2">Siap Melakukan Pendaftaran Online?</h3>
-        <p class="text-white-50 mb-4" style="max-width: 600px;">
-          Dapatkan kepastian nomor antrean dan jadwal konsultasi dokter spesialis obgyn / anak tanpa perlu mengantre lama.
-        </p>
-        <div class="d-flex flex-wrap gap-3 justify-content-center">
-          <button class="btn btn-light btn-lg rounded-pill fw-bold text-primary px-5 py-3 shadow-sm" data-bs-toggle="modal" data-bs-target="#modalRegistration">
-            <i class="bi bi-calendar2-check-fill me-2 text-primary"></i> Buat Janji Dokter Online
-          </button>
         </div>
       </div>
 

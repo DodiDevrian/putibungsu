@@ -94,13 +94,21 @@
             <h5 class="fw-bold text-primary-dark mb-3"><i class="bi bi-image-fill me-2 text-primary"></i> Gambar Foto Profil</h5>
 
             <div class="mb-3 text-center">
-              <img src="<?php echo base_url($about['image'] ?? 'assets/images/hero_mother_baby.png'); ?>" alt="Foto Profil" class="img-fluid rounded-3 shadow-sm border mb-3" style="max-height: 200px; width: 100%; object-fit: cover;">
+              <?php $about_img_url = base_url($about['image'] ?? 'assets/images/hero_mother_baby.png'); ?>
+              <a id="aboutImageOriginalLink" href="<?php echo $about_img_url; ?>" target="_blank" title="Klik untuk lihat file foto original">
+                <img id="aboutImagePreview" src="<?php echo $about_img_url; ?>" alt="Foto Profil" class="img-fluid rounded-3 shadow-sm border mb-2" style="max-height: 200px; width: 100%; object-fit: cover;">
+              </a>
+              <div>
+                <a id="aboutImageOriginalBtn" href="<?php echo $about_img_url; ?>" target="_blank" class="small text-primary fw-semibold text-decoration-none">
+                  <i class="bi bi-box-arrow-up-right me-1"></i>Lihat File Original
+                </a>
+              </div>
             </div>
 
             <div class="mb-4">
               <label class="form-label fw-semibold">Ganti Gambar Profil</label>
-              <input type="file" class="form-control rounded-3" name="image" accept="image/*">
-              <div class="form-text">Format: JPG, PNG, WEBP. Maksimal 5MB.</div>
+              <input type="file" class="form-control rounded-3" name="image" id="aboutImageInput" accept="image/*">
+              <div class="form-text">Format: JPG, PNG, WEBP, GIF, BMP, AVIF. Tanpa batas ukuran file (kualitas original).</div>
             </div>
 
             <button type="submit" class="btn btn-primary-custom w-100 py-3 justify-content-center fw-bold fs-6">
@@ -112,5 +120,24 @@
     </form>
   </div>
 </main>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+  const aboutInput = document.getElementById('aboutImageInput');
+  if (aboutInput) {
+    aboutInput.addEventListener('change', function() {
+      if (this.files && this.files[0]) {
+        const fileUrl = URL.createObjectURL(this.files[0]);
+        const preview = document.getElementById('aboutImagePreview');
+        const link1 = document.getElementById('aboutImageOriginalLink');
+        const link2 = document.getElementById('aboutImageOriginalBtn');
+        if (preview) preview.src = fileUrl;
+        if (link1) link1.href = fileUrl;
+        if (link2) link2.href = fileUrl;
+      }
+    });
+  }
+});
+</script>
 
 <?php $this->view('admin/layouts/footer'); ?>

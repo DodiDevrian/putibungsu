@@ -25,9 +25,27 @@
   </header>
 
   <div class="admin-page-body">
+    <?php
+      $category_map = array();
+      if (!empty($categories)) {
+        foreach ($categories as $cat_item) {
+          $cat_key = strtolower(trim((string)$cat_item['slug']));
+          $category_map[$cat_key] = array(
+            'slug' => trim((string)$cat_item['slug']),
+            'name' => $cat_item['name']
+          );
+        }
+      }
+    ?>
     <?php if ($this->session->flashdata('success')): ?>
       <div class="alert alert-success alert-dismissible fade show border-0 shadow-sm rounded-3 mb-4" role="alert">
         <i class="bi bi-check-circle-fill me-2"></i> <?php echo $this->session->flashdata('success'); ?>
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+      </div>
+    <?php endif; ?>
+    <?php if ($this->session->flashdata('error')): ?>
+      <div class="alert alert-danger alert-dismissible fade show border-0 shadow-sm rounded-3 mb-4" role="alert">
+        <i class="bi bi-exclamation-triangle-fill me-2"></i> <?php echo $this->session->flashdata('error'); ?>
         <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
       </div>
     <?php endif; ?>
@@ -51,11 +69,25 @@
               <?php foreach ($doctors as $doc): ?>
                 <tr>
                   <td class="ps-3">
-                    <img src="<?php echo base_url($doc['photo']); ?>" alt="<?php echo html_escape($doc['name']); ?>" class="rounded-3 shadow-sm" style="width: 48px; height: 48px; object-fit: cover;">
+                    <a href="<?php echo base_url($doc['photo']); ?>" target="_blank" title="Lihat file foto original">
+                      <img src="<?php echo base_url($doc['photo']); ?>" alt="<?php echo html_escape($doc['name']); ?>" class="rounded-3 shadow-sm" style="width: 48px; height: 48px; object-fit: cover;">
+                    </a>
                   </td>
                   <td class="fw-bold text-primary-dark"><?php echo html_escape($doc['name']); ?></td>
                   <td><span class="badge bg-soft-primary text-primary"><?php echo html_escape($doc['specialty']); ?></span></td>
-                  <td><span class="badge bg-light text-dark border"><?php echo strtoupper(html_escape($doc['category'])); ?></span></td>
+                  <?php
+                    $doc_cat_raw = trim((string)($doc['category'] ?? ''));
+                    $doc_cat_key = strtolower($doc_cat_raw);
+                    $doc_cat_slug = isset($category_map[$doc_cat_key]) ? $category_map[$doc_cat_key]['slug'] : $doc_cat_raw;
+                    $doc_cat_title = isset($category_map[$doc_cat_key]) ? $category_map[$doc_cat_key]['name'] : $doc_cat_raw;
+                  ?>
+                  <td>
+                    <?php if ($doc_cat_slug !== ''): ?>
+                      <span class="badge bg-light text-dark border text-nowrap" title="<?php echo html_escape($doc_cat_title); ?>"><?php echo html_escape($doc_cat_slug); ?></span>
+                    <?php else: ?>
+                      <span class="badge bg-warning text-dark">Belum Diatur</span>
+                    <?php endif; ?>
+                  </td>
                   <td>
                     <?php if (!empty($doc['schedules'])): ?>
                       <div class="d-flex flex-column gap-1">
@@ -138,7 +170,7 @@
             <select class="form-select rounded-3" name="category" required>
               <?php if (!empty($categories)): ?>
                 <?php foreach ($categories as $cat): ?>
-                  <option value="<?php echo html_escape($cat['slug']); ?>"><?php echo html_escape($cat['name']); ?></option>
+                  <option value="<?php echo html_escape(trim((string)$cat['slug'])); ?>"><?php echo html_escape($cat['name']); ?></option>
                 <?php endforeach; ?>
               <?php else: ?>
                 <option value="sp-og">Spesialis Obgyn (Sp.OG)</option>
@@ -157,7 +189,7 @@
           <div class="mb-3">
             <label class="form-label fw-semibold">Pilih Foto Dokter <span class="text-danger">*</span></label>
             <input type="file" class="form-control rounded-3" name="photo" accept="image/*" required>
-            <div class="form-text">Format: JPG, PNG, WEBP. Maksimal 5MB.</div>
+            <div class="form-text">Format: JPG, PNG, WEBP, GIF, BMP, AVIF. Tanpa batas ukuran file (kualitas original).</div>
           </div>
         </div>
         <div class="modal-footer border-0 px-4 pb-4">
@@ -194,7 +226,7 @@
             <select class="form-select rounded-3" name="category" id="editDoctorCategory" required>
               <?php if (!empty($categories)): ?>
                 <?php foreach ($categories as $cat): ?>
-                  <option value="<?php echo html_escape($cat['slug']); ?>"><?php echo html_escape($cat['name']); ?></option>
+                  <option value="<?php echo html_escape(trim((string)$cat['slug'])); ?>"><?php echo html_escape($cat['name']); ?></option>
                 <?php endforeach; ?>
               <?php else: ?>
                 <option value="sp-og">Spesialis Obgyn (Sp.OG)</option>
@@ -213,10 +245,13 @@
             <label class="form-label fw-semibold">Foto Dokter</label>
             <div class="d-flex align-items-center gap-3 mb-2 p-2 border rounded-3 bg-light">
               <img id="editDoctorPhotoPreview" src="<?php echo base_url('assets/images/doctor_annisa.png'); ?>" alt="Foto Dokter" class="rounded-3 shadow-sm" style="width: 56px; height: 56px; object-fit: cover;">
-              <div class="small text-muted">Foto saat ini. Unggah file baru di bawah jika ingin mengubah foto.</div>
+              <div>
+                <div class="small text-muted">Foto saat ini. Unggah file baru di bawah jika ingin mengubah foto.</div>
+                <a id="editDoctorPhotoOriginalLink" href="<?php echo base_url('assets/images/doctor_annisa.png'); ?>" target="_blank" class="small text-primary fw-semibold text-decoration-none"><i class="bi bi-box-arrow-up-right me-1"></i>Lihat File Original</a>
+              </div>
             </div>
             <input type="file" class="form-control rounded-3" name="photo" id="editDoctorPhoto" accept="image/*">
-            <div class="form-text">Biarkan kosong jika tidak ingin mengubah foto. Format: JPG, PNG, WEBP. Maksimal 5MB.</div>
+            <div class="form-text">Biarkan kosong jika tidak ingin mengubah foto. Format: JPG, PNG, WEBP, GIF, BMP, AVIF. Tanpa batas ukuran file (kualitas original).</div>
           </div>
         </div>
         <div class="modal-footer border-0 px-4 pb-4">
@@ -292,13 +327,32 @@ document.addEventListener('DOMContentLoaded', function() {
         document.getElementById('editDoctorOldPhoto').value = trigger.getAttribute('data-photo') || '';
         document.getElementById('editDoctorName').value = trigger.getAttribute('data-name') || '';
         document.getElementById('editDoctorSpecialty').value = trigger.getAttribute('data-specialty') || '';
-        document.getElementById('editDoctorCategory').value = trigger.getAttribute('data-category') || '';
+        const rawCat = (trigger.getAttribute('data-category') || '').trim();
+        const catSelect = document.getElementById('editDoctorCategory');
+        if (catSelect) {
+          catSelect.value = rawCat;
+          if (!catSelect.value && rawCat) {
+            const matchedOption = Array.from(catSelect.options).find(
+              opt => opt.value.trim().toLowerCase() === rawCat.toLowerCase()
+            );
+            if (matchedOption) {
+              catSelect.value = matchedOption.value;
+            }
+          }
+          if (!catSelect.value && catSelect.options.length > 0) {
+            catSelect.selectedIndex = 0;
+          }
+        }
         document.getElementById('editDoctorStatus').value = trigger.getAttribute('data-status') || 'active';
 
         const photoUrl = trigger.getAttribute('data-photo-url');
         const preview = document.getElementById('editDoctorPhotoPreview');
+        const origLink = document.getElementById('editDoctorPhotoOriginalLink');
         if (preview && photoUrl) {
           preview.src = photoUrl;
+        }
+        if (origLink && photoUrl) {
+          origLink.href = photoUrl;
         }
 
         const photoInput = document.getElementById('editDoctorPhoto');
@@ -312,14 +366,15 @@ document.addEventListener('DOMContentLoaded', function() {
     if (photoInput) {
       photoInput.addEventListener('change', function() {
         if (this.files && this.files[0]) {
-          const reader = new FileReader();
-          reader.onload = function(e) {
-            const preview = document.getElementById('editDoctorPhotoPreview');
-            if (preview) {
-              preview.src = e.target.result;
-            }
-          };
-          reader.readAsDataURL(this.files[0]);
+          const fileUrl = URL.createObjectURL(this.files[0]);
+          const preview = document.getElementById('editDoctorPhotoPreview');
+          const origLink = document.getElementById('editDoctorPhotoOriginalLink');
+          if (preview) {
+            preview.src = fileUrl;
+          }
+          if (origLink) {
+            origLink.href = fileUrl;
+          }
         }
       });
     }

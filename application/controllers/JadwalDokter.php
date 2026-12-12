@@ -6,6 +6,7 @@ class JadwalDokter extends CI_Controller {
   public function __construct() {
     parent::__construct();
     $this->load->model('Doctor_model');
+    $this->load->model('Doctor_category_model');
     $this->load->model('About_model');
   }
 
@@ -14,6 +15,7 @@ class JadwalDokter extends CI_Controller {
     $data['page_active'] = 'jadwal-dokter';
 
     $data['doctors'] = $this->Doctor_model->get_all_doctors_with_schedules();
+    $data['categories'] = $this->Doctor_category_model->get_categories();
     $data['about'] = $this->About_model->get_about_info();
 
     $this->load->view('layouts/header', $data);
