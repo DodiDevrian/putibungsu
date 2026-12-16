@@ -16,24 +16,7 @@ class Testimonial_model extends CI_Model {
       return $query ? $query->result_array() : array();
     }
 
-    return array(
-      array(
-        'id' => 1,
-        'name' => 'Ibu Rahmawati',
-        'role' => 'Pasien Persalinan VIP',
-        'rating' => 5,
-        'testimonial' => 'Pelayanan melahirkan di RSIA Puti Bungsu sangat ramah. Dokter obgyn dan bidan mendampingi dengan sabar dari awal hingga persalinan.',
-        'avatar' => 'assets/images/doctor_annisa.png'
-      ),
-      array(
-        'id' => 2,
-        'name' => 'Fitri & Hendra',
-        'role' => 'Pasien USG 4D',
-        'rating' => 5,
-        'testimonial' => 'Pemeriksaan USG 4D sangat memuaskan, dokternya sangat komunikatif dan penjelasannya detail sekali.',
-        'avatar' => 'assets/images/doctor_annisa.png'
-      )
-    );
+    return array();
   }
 
   public function insert_testimonial($data) {

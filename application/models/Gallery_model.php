@@ -19,20 +19,7 @@ class Gallery_model extends CI_Model {
       return $query ? $query->result_array() : array();
     }
 
-    $fallback = array(
-      array('id' => 1, 'title' => 'Kelas Prenatal Yoga Mingguan', 'category' => 'senam', 'photo' => 'assets/images/service_prenatal_yoga.png'),
-      array('id' => 2, 'title' => 'Pijat & Berenang Bayi Hydrotherapy', 'category' => 'spa', 'photo' => 'assets/images/service_babyspa.png'),
-      array('id' => 3, 'title' => 'Seminar Edukasi ASI Eksklusif & MPASI', 'category' => 'seminar', 'photo' => 'assets/images/hero_mother_baby.png'),
-      array('id' => 4, 'title' => 'Workshop Skrining Obgyn 4D', 'category' => 'seminar', 'photo' => 'assets/images/service_usg4d.png')
-    );
-
-    if (!empty($category) && $category !== 'all') {
-      return array_values(array_filter($fallback, function($item) use ($category) {
-        return $item['category'] === $category;
-      }));
-    }
-
-    return $fallback;
+    return array();
   }
 
   public function insert_gallery($data) {

@@ -15,6 +15,9 @@
             <a href="<?php echo site_url('fasilitas'); ?>" class="btn btn-secondary-custom">
               <i class="bi bi-grid-fill"></i> Lihat Layanan Kami
             </a>
+            <a href="https://wa.me/628117911729?text=Halo%20RSIA%20Puti%20Bungsu,%20saya%20ingin%20berkonsultasi/menanyakan%20informasi%20layanan" target="_blank" rel="noopener noreferrer" class="btn btn-primary-custom">
+              <i class="bi bi-whatsapp"></i> Hubungi Kami
+            </a>
           </div>
 
           <div class="d-flex align-items-center gap-4 pt-2 border-top border-light">

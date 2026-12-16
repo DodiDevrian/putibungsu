@@ -54,41 +54,7 @@ class Doctor_model extends CI_Model {
       return $doctors;
     }
 
-    // Fallback seed data if DB connection is unavailable
-    $fallback = array(
-      array(
-        'id' => 1,
-        'name' => 'dr. Annisa Rahma, Sp.OG',
-        'specialty' => 'Spesialis Kebidanan & Kandungan',
-        'category' => 'sp-og',
-        'status' => 'active',
-        'photo' => 'assets/images/doctor_annisa.png',
-        'schedules' => array(
-          array('id' => 1, 'days' => 'Senin - Rabu', 'time_slot' => '08.00 - 12.00 WIB'),
-          array('id' => 2, 'days' => 'Kamis - Sabtu', 'time_slot' => '13.00 - 17.00 WIB')
-        )
-      ),
-      array(
-        'id' => 2,
-        'name' => 'dr. Budi Santoso, Sp.A',
-        'specialty' => 'Spesialis Anak & Tumbuh Kembang',
-        'category' => 'sp-a',
-        'status' => 'active',
-        'photo' => 'assets/images/doctor_budi.png',
-        'schedules' => array(
-          array('id' => 3, 'days' => 'Senin - Jumat', 'time_slot' => '09.00 - 13.00 WIB'),
-          array('id' => 4, 'days' => 'Sabtu', 'time_slot' => '08.00 - 12.00 WIB')
-        )
-      )
-    );
-
-    if (!empty($category) && $category !== 'all') {
-      return array_values(array_filter($fallback, function($doc) use ($category) {
-        return $doc['category'] === $category;
-      }));
-    }
-
-    return $fallback;
+    return array();
   }
 
   /**
@@ -99,7 +65,7 @@ class Doctor_model extends CI_Model {
       $this->db->where('status', 'active');
       return $this->db->count_all_results('doctors');
     }
-    return 2;
+    return 0;
   }
 
   /**

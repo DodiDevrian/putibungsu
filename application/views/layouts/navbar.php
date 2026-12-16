@@ -51,11 +51,9 @@
               <a class="nav-link nav-link-custom <?php echo (isset($page_active) && $page_active === 'tentang-kami') ? 'active' : ''; ?>" href="<?php echo site_url('tentang-kami'); ?>">Tentang Kami</a>
             </li>
 
-            <li class="nav-item ms-lg-2 mt-2 mt-lg-0">
-              <a href="https://wa.me/628117911729?text=Halo%20RSIA%20Puti%20Bungsu,%20saya%20ingin%20berkonsultasi/menanyakan%20informasi%20layanan" target="_blank" class="btn btn-primary-custom py-2 px-3.5 d-inline-flex align-items-center gap-1.5 shadow-sm">
-                <i class="bi bi-whatsapp"></i>
-                <span>Hubungi Kami</span>
-              </a>
+            <li class="nav-item">
+              <!-- TODO: Isi href dengan URL website karier terpisah saat sudah siap -->
+              <a class="nav-link nav-link-custom" href="javascript:void(0);">Karier</a>
             </li>
           </ul>
         </div>

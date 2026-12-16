@@ -9,7 +9,7 @@ class Doctor_category_model extends CI_Model {
   }
 
   /**
-   * Auto-create database table if not exists and seed initial default records
+   * Auto-create database table if not exists
    */
   private function _ensure_table_exists() {
     if ($this->db && $this->db->conn_id) {
@@ -22,17 +22,6 @@ class Doctor_category_model extends CI_Model {
         PRIMARY KEY (`id`)
       ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;";
       @$this->db->query($sql);
-
-      $check = @$this->db->get('doctor_categories');
-      if ($check && $check->num_rows() === 0) {
-        $defaults = array(
-          array('slug' => 'sp-og', 'name' => 'Spesialis Kebidanan & Kandungan (Sp.OG)', 'description' => 'Pemeriksaan kehamilan, persalinan, dan organ reproduksi wanita.'),
-          array('slug' => 'sp-a', 'name' => 'Spesialis Anak (Sp.A)', 'description' => 'Pelayanan kesehatan bayi, anak, imunisasi, dan tumbuh kembang.')
-        );
-        foreach ($defaults as $item) {
-          @$this->db->insert('doctor_categories', $item);
-        }
-      }
     }
   }
 
@@ -43,16 +32,10 @@ class Doctor_category_model extends CI_Model {
     if ($this->db && $this->db->conn_id) {
       @$this->db->order_by('id', 'ASC');
       $query = @$this->db->get('doctor_categories');
-      if ($query && $query->num_rows() > 0) {
-        return $query->result_array();
-      }
+      return $query ? $query->result_array() : array();
     }
 
-    // Default fallback categories
-    return array(
-      array('id' => 1, 'slug' => 'sp-og', 'name' => 'Spesialis Kebidanan & Kandungan (Sp.OG)', 'description' => 'Pemeriksaan kehamilan, persalinan, dan organ reproduksi wanita.'),
-      array('id' => 2, 'slug' => 'sp-a', 'name' => 'Spesialis Anak (Sp.A)', 'description' => 'Pelayanan kesehatan bayi, anak, imunisasi, dan tumbuh kembang.')
-    );
+    return array();
   }
 
   /**
