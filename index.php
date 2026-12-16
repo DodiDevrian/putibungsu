@@ -6,11 +6,37 @@
 
 date_default_timezone_set('Asia/Jakarta');
 
-define('ENVIRONMENT', isset($_SERVER['CI_ENV']) ? $_SERVER['CI_ENV'] : 'development');
+// Load .env file from project root if present (supports Ubuntu Server / VPS / Docker configuration)
+$env_file = __DIR__ . '/.env';
+if (is_file($env_file) && is_readable($env_file)) {
+	$env_lines = file($env_file, FILE_IGNORE_NEW_LINES | FILE_SKIP_EMPTY_LINES);
+	if (is_array($env_lines)) {
+		foreach ($env_lines as $env_line) {
+			$env_line = trim($env_line);
+			if ($env_line === '' || $env_line[0] === '#' || strpos($env_line, '=') === FALSE) {
+				continue;
+			}
+			list($env_key, $env_val) = explode('=', $env_line, 2);
+			$env_key = trim($env_key);
+			$env_val = trim($env_val);
+			if ($env_val !== '' && (($env_val[0] === '"' && substr($env_val, -1) === '"') || ($env_val[0] === "'" && substr($env_val, -1) === "'"))) {
+				$env_val = substr($env_val, 1, -1);
+			}
+			if ($env_key !== '' && getenv($env_key) === FALSE && !isset($_ENV[$env_key])) {
+				putenv($env_key . '=' . $env_val);
+				$_ENV[$env_key] = $env_val;
+				$_SERVER[$env_key] = $env_val;
+			}
+		}
+	}
+}
+
+$detected_env = getenv('CI_ENV') !== FALSE ? getenv('CI_ENV') : (isset($_SERVER['CI_ENV']) ? $_SERVER['CI_ENV'] : (isset($_ENV['CI_ENV']) ? $_ENV['CI_ENV'] : 'development'));
+define('ENVIRONMENT', $detected_env);
 
 switch (ENVIRONMENT) {
 	case 'development':
-		error_reporting(-1);
+		error_reporting(E_ALL & ~E_DEPRECATED & ~E_USER_DEPRECATED);
 		ini_set('display_errors', 1);
 		break;
 	case 'testing':
@@ -49,36 +75,36 @@ if (!is_dir($system_path)) {
 }
 
 define('SELF', pathinfo(__FILE__, PATHINFO_BASENAME));
-define('BASEPATH', $system_path);
-define('FCPATH', dirname(__FILE__) . '/');
+define('BASEPATH', str_replace('\\', '/', $system_path));
+define('FCPATH', str_replace('\\', '/', dirname(__FILE__)) . '/');
 define('SYSDIR', basename(BASEPATH));
 
 if (is_dir($application_folder)) {
 	if (($_temp = realpath($application_folder)) !== FALSE) {
 		$application_folder = $_temp;
 	}
-	define('APPPATH', $application_folder . DIRECTORY_SEPARATOR);
+	define('APPPATH', str_replace('\\', '/', $application_folder) . '/');
 } else {
 	if (!is_dir(BASEPATH . $application_folder . DIRECTORY_SEPARATOR)) {
 		header('HTTP/1.1 503 Service Unavailable.', TRUE, 503);
 		echo 'Your application folder path does not appear to be set correctly.';
 		exit(3);
 	}
-	define('APPPATH', BASEPATH . $application_folder . DIRECTORY_SEPARATOR);
+	define('APPPATH', str_replace('\\', '/', BASEPATH . $application_folder) . '/');
 }
 
-if (is_dir($view_folder)) {
+if (!empty($view_folder) && is_dir($view_folder)) {
 	if (($_temp = realpath($view_folder)) !== FALSE) {
 		$view_folder = $_temp;
 	}
-	define('VIEWPATH', $view_folder . DIRECTORY_SEPARATOR);
+	define('VIEWPATH', str_replace('\\', '/', $view_folder) . '/');
 } else {
-	if (!is_dir(APPPATH . 'views' . DIRECTORY_SEPARATOR)) {
+	if (!is_dir(APPPATH . 'views')) {
 		header('HTTP/1.1 503 Service Unavailable.', TRUE, 503);
 		echo 'Your view folder path does not appear to be set correctly.';
 		exit(3);
 	}
-	define('VIEWPATH', APPPATH . 'views' . DIRECTORY_SEPARATOR);
+	define('VIEWPATH', APPPATH . 'views/');
 }
 
 require_once BASEPATH . 'core/CodeIgniter.php';

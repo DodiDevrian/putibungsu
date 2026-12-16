@@ -5,8 +5,9 @@
 
 FROM php:8.1-apache
 
-# Set working directory
+# Set working directory & production environment
 WORKDIR /var/www/html
+ENV CI_ENV=production
 
 # Install required system packages and PHP extensions
 RUN apt-get update && apt-get install -y --no-install-recommends \

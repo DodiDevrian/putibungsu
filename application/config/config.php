@@ -1,9 +1,22 @@
 <?php
 defined('BASEPATH') OR exit('No direct script access allowed');
 
-$config['base_url'] = ((isset($_SERVER['HTTPS']) && $_SERVER['HTTPS'] == "on") ? "https" : "http");
-$config['base_url'] .= "://" . (isset($_SERVER['HTTP_HOST']) ? $_SERVER['HTTP_HOST'] : 'localhost');
-$config['base_url'] .= str_replace(basename($_SERVER['SCRIPT_NAME']), "", $_SERVER['SCRIPT_NAME']);
+$env_app_url = getenv('APP_URL') !== FALSE ? trim((string)getenv('APP_URL')) : (isset($_ENV['APP_URL']) ? trim((string)$_ENV['APP_URL']) : '');
+if ($env_app_url !== '') {
+	$config['base_url'] = rtrim($env_app_url, '/') . '/';
+} else {
+	$is_https = (
+		(!empty($_SERVER['HTTPS']) && strtolower((string)$_SERVER['HTTPS']) !== 'off') ||
+		(isset($_SERVER['SERVER_PORT']) && (int)$_SERVER['SERVER_PORT'] === 443) ||
+		(!empty($_SERVER['HTTP_X_FORWARDED_PROTO']) && strtolower(trim(explode(',', (string)$_SERVER['HTTP_X_FORWARDED_PROTO'])[0])) === 'https') ||
+		(!empty($_SERVER['HTTP_X_FORWARDED_SSL']) && strtolower((string)$_SERVER['HTTP_X_FORWARDED_SSL']) === 'on')
+	);
+	$scheme = $is_https ? 'https' : 'http';
+	$host = !empty($_SERVER['HTTP_HOST']) ? $_SERVER['HTTP_HOST'] : 'localhost';
+	$script_name = isset($_SERVER['SCRIPT_NAME']) ? str_replace('\\', '/', (string)$_SERVER['SCRIPT_NAME']) : '/index.php';
+	$script_dir = str_replace(basename($script_name), '', $script_name);
+	$config['base_url'] = $scheme . '://' . $host . ($script_dir !== '' ? $script_dir : '/');
+}
 
 $config['index_page'] = '';
 $config['uri_protocol']	= 'REQUEST_URI';

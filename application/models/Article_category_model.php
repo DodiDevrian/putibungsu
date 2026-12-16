@@ -22,7 +22,7 @@ class Article_category_model extends CI_Model {
         }
         $this->db->select('article_categories.*, COUNT(articles.id) as article_count');
         $this->db->from($this->table);
-        $this->db->join('articles', 'articles.category_id = article_categories.id AND articles.status = "published"', 'left');
+        $this->db->join('articles', "articles.category_id = article_categories.id AND articles.status = 'published'", 'left');
         $this->db->group_by('article_categories.id');
         $this->db->order_by('article_categories.name', 'ASC');
         $query = $this->db->get();

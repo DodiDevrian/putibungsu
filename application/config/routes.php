@@ -54,6 +54,8 @@ $route['admin/doctor_add'] = 'Admin/doctor_add';
 $route['admin/doctor_edit'] = 'Admin/doctor_edit';
 $route['admin/doctor_update'] = 'Admin/doctor_edit';
 $route['admin/doctor_delete/(:num)'] = 'Admin/doctor_delete/$1';
+$route['admin/schedule_add'] = 'Admin/schedule_add';
+$route['admin/schedule_delete/(:num)'] = 'Admin/schedule_delete/$1';
 
 /* Admin Categories Management Routes */
 $route['admin/categories'] = 'Admin/categories';
@@ -80,3 +82,7 @@ $route['admin/testimonial_add'] = 'Admin/testimonial_add';
 $route['admin/testimonial_edit'] = 'Admin/testimonial_edit';
 $route['admin/testimonial_update'] = 'Admin/testimonial_edit';
 $route['admin/testimonial_delete/(:num)'] = 'Admin/testimonial_delete/$1';
+
+/* Admin About Settings Routes */
+$route['admin/settings_about'] = 'Admin/settings_about';
+$route['admin/settings_about_update'] = 'Admin/settings_about_update';

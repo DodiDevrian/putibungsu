@@ -3,36 +3,42 @@ DirectoryIndex index.php index.html
 <IfModule mod_rewrite.c>
     RewriteEngine On
 
-    # Subdirectory /putibungsu/ (XAMPP local)
-    RewriteCond %{REQUEST_URI} ^/putibungsu/ [NC]
-    RewriteCond %{REQUEST_FILENAME} !-f
-    RewriteCond %{REQUEST_FILENAME} !-d
-    RewriteRule ^(.*)$ /putibungsu/index.php/$1 [L]
+    # Prevent directory listing
+    Options -Indexes
 
-    # Root domain / container (Docker / Production)
-    RewriteCond %{REQUEST_URI} !^/putibungsu/ [NC]
+    # Route all non-file, non-directory requests to index.php
+    # Relative target works seamlessly on root domain (/), subdirectory (/putibungsu/),
+    # Apache mod_php, and Ubuntu Apache + PHP-FPM (proxy_fcgi) without PATH_INFO issues.
     RewriteCond %{REQUEST_FILENAME} !-f
     RewriteCond %{REQUEST_FILENAME} !-d
-    RewriteRule ^(.*)$ /index.php/$1 [L]
+    RewriteRule ^(.*)$ index.php [QSA,L]
 </IfModule>
 
 <IfModule !mod_rewrite.c>
-    ErrorDocument 404 /index.php
+    ErrorDocument 404 index.php
 </IfModule>
 
-# Allow large / uncompressed original photo uploads without restrictive PHP size caps
+# Allow large / uncompressed original photo uploads on Apache mod_php (PHP 7 & PHP 8)
 <IfModule php7_module>
-  php_value upload_max_filesize 1024M
-  php_value post_max_size 0
-  php_value memory_limit 512M
-  php_value max_execution_time 300
-  php_value max_input_time 300
+    php_value upload_max_filesize 1024M
+    php_value post_max_size 0
+    php_value memory_limit 512M
+    php_value max_execution_time 300
+    php_value max_input_time 300
+</IfModule>
+
+<IfModule php8_module>
+    php_value upload_max_filesize 1024M
+    php_value post_max_size 0
+    php_value memory_limit 512M
+    php_value max_execution_time 300
+    php_value max_input_time 300
 </IfModule>
 
 <IfModule php_module>
-  php_value upload_max_filesize 1024M
-  php_value post_max_size 0
-  php_value memory_limit 512M
-  php_value max_execution_time 300
-  php_value max_input_time 300
+    php_value upload_max_filesize 1024M
+    php_value post_max_size 0
+    php_value memory_limit 512M
+    php_value max_execution_time 300
+    php_value max_input_time 300
 </IfModule>

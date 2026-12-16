@@ -521,8 +521,8 @@ class Admin extends CI_Controller {
     $this->_check_auth();
 
     if ($this->input->post()) {
-      $title = trim($this->input->post('title', TRUE));
-      $slug  = trim($this->input->post('slug', TRUE));
+      $title = trim((string)$this->input->post('title', TRUE));
+      $slug  = trim((string)$this->input->post('slug', TRUE));
       if (empty($slug)) {
         $slug = $this->Article_model->create_unique_slug($title);
       } else {
@@ -577,8 +577,8 @@ class Admin extends CI_Controller {
     }
 
     if ($this->input->post()) {
-      $title = trim($this->input->post('title', TRUE));
-      $slug  = trim($this->input->post('slug', TRUE));
+      $title = trim((string)$this->input->post('title', TRUE));
+      $slug  = trim((string)$this->input->post('slug', TRUE));
       if (empty($slug)) {
         $slug = $this->Article_model->create_unique_slug($title, $id);
       } else {
@@ -645,10 +645,10 @@ class Admin extends CI_Controller {
       if (in_array($file_ext, $allowed)) {
         $upload_dir = FCPATH . 'assets/images/uploads/';
         if (!is_dir($upload_dir)) {
-          mkdir($upload_dir, 0777, TRUE);
+          @mkdir($upload_dir, 0775, TRUE);
         }
         $new_name = 'content_' . time() . '_' . rand(100, 999) . '.' . $file_ext;
-        if (move_uploaded_file($file_tmp, $upload_dir . $new_name)) {
+        if (is_dir($upload_dir) && is_writable($upload_dir) && @move_uploaded_file($file_tmp, $upload_dir . $new_name)) {
           echo json_encode(['location' => base_url('assets/images/uploads/' . $new_name)]);
           return;
         }
@@ -676,8 +676,8 @@ class Admin extends CI_Controller {
     $this->_check_auth();
 
     if ($this->input->post()) {
-      $name = trim($this->input->post('name', TRUE));
-      $slug = trim($this->input->post('slug', TRUE));
+      $name = trim((string)$this->input->post('name', TRUE));
+      $slug = trim((string)$this->input->post('slug', TRUE));
       if (empty($slug)) {
         $slug = url_title(strtolower($name), '-', true);
       }
@@ -699,8 +699,8 @@ class Admin extends CI_Controller {
     $this->_check_auth();
 
     if (!empty($id) && $this->input->post()) {
-      $name = trim($this->input->post('name', TRUE));
-      $slug = trim($this->input->post('slug', TRUE));
+      $name = trim((string)$this->input->post('name', TRUE));
+      $slug = trim((string)$this->input->post('slug', TRUE));
       if (empty($slug)) {
         $slug = url_title(strtolower($name), '-', true);
       }
@@ -785,13 +785,13 @@ class Admin extends CI_Controller {
         if (in_array($file_ext, $allowed_exts)) {
           $upload_dir = FCPATH . 'assets/images/uploads/';
           if (!is_dir($upload_dir)) {
-            mkdir($upload_dir, 0777, TRUE);
+            @mkdir($upload_dir, 0775, TRUE);
           }
 
           $new_filename = time() . '_' . rand(1000, 9999) . '.' . $file_ext;
           $target_path  = $upload_dir . $new_filename;
 
-          if (move_uploaded_file($file_tmp, $target_path)) {
+          if (is_dir($upload_dir) && is_writable($upload_dir) && @move_uploaded_file($file_tmp, $target_path)) {
             return 'assets/images/uploads/' . $new_filename;
           }
         }

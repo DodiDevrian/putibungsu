@@ -112,6 +112,7 @@ if (!function_exists('config_item')) {
 
 if (!function_exists('show_error')) {
 	function show_error($message, $status_code = 500, $heading = 'An Error Was Encountered') {
+		set_status_header($status_code);
 		echo "<h1>{$heading}</h1><p>{$message}</p>";
 		exit(1);
 	}
@@ -119,6 +120,7 @@ if (!function_exists('show_error')) {
 
 if (!function_exists('show_404')) {
 	function show_404($page = '', $log_error = TRUE) {
+		set_status_header(404);
 		echo "<h1>404 Page Not Found</h1><p>The page you requested was not found.</p>";
 		exit(4);
 	}
@@ -126,7 +128,7 @@ if (!function_exists('show_404')) {
 
 if (!function_exists('set_status_header')) {
 	function set_status_header($code = 200, $text = '') {
-		if (is_cli()) {
+		if (is_cli() || headers_sent()) {
 			return;
 		}
 		$st = array(
@@ -142,7 +144,8 @@ if (!function_exists('set_status_header')) {
 		if (empty($text) && isset($st[$code])) {
 			$text = $st[$code];
 		}
-		header($_SERVER['SERVER_PROTOCOL'] . ' ' . $code . ' ' . $text, TRUE, $code);
+		$protocol = isset($_SERVER['SERVER_PROTOCOL']) ? $_SERVER['SERVER_PROTOCOL'] : 'HTTP/1.1';
+		header($protocol . ' ' . $code . ' ' . $text, TRUE, $code);
 	}
 }
 
@@ -163,6 +166,6 @@ if (!function_exists('html_escape')) {
 			}
 			return $var;
 		}
-		return htmlspecialchars($var, ENT_QUOTES, 'UTF-8', $double_encode);
+		return htmlspecialchars((string)$var, ENT_QUOTES, 'UTF-8', $double_encode);
 	}
 }

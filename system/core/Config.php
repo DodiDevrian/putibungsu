@@ -1,6 +1,7 @@
 <?php
 defined('BASEPATH') OR exit('No direct script access allowed');
 
+#[\AllowDynamicProperties]
 class CI_Config {
 	public $config = array();
 	public $is_loaded = array();
@@ -49,6 +50,6 @@ class CI_Config {
 		if (is_array($uri)) {
 			return implode('/', $uri);
 		}
-		return trim($uri, '/');
+		return trim((string)$uri, '/');
 	}
 }

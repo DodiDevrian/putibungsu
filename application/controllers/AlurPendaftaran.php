@@ -23,10 +23,10 @@ class AlurPendaftaran extends CI_Controller {
 
   public function submit() {
     if ($this->input->post()) {
-      $patient_name     = trim($this->input->post('patient_name', TRUE));
-      $phone            = trim($this->input->post('phone', TRUE));
-      $doctor_service   = trim($this->input->post('doctor_service', TRUE));
-      $appointment_date = trim($this->input->post('appointment_date', TRUE));
+      $patient_name     = trim((string)$this->input->post('patient_name', TRUE));
+      $phone            = trim((string)$this->input->post('phone', TRUE));
+      $doctor_service   = trim((string)$this->input->post('doctor_service', TRUE));
+      $appointment_date = trim((string)$this->input->post('appointment_date', TRUE));
 
       if (empty($patient_name) || empty($phone) || empty($doctor_service) || empty($appointment_date)) {
         if ($this->input->is_ajax_request()) {

@@ -1,7 +1,20 @@
 <?php
 defined('BASEPATH') OR exit('No direct script access allowed');
 
+#[\AllowDynamicProperties]
 abstract class CI_DB_query_builder extends CI_DB_driver {
+	protected function _quote_val($v) {
+		if ($v === NULL) {
+			return 'NULL';
+		}
+		if (is_bool($v)) {
+			return $v ? '1' : '0';
+		}
+		if (is_int($v) || is_float($v)) {
+			return (string)$v;
+		}
+		return "'" . $this->escape_str((string)$v) . "'";
+	}
 	protected $qb_select = array();
 	protected $qb_from = array();
 	protected $qb_join = array();
@@ -31,7 +44,7 @@ abstract class CI_DB_query_builder extends CI_DB_driver {
 	public function where($key, $value = NULL, $escape = NULL) {
 		if (is_array($key)) {
 			foreach ($key as $k => $v) {
-				$this->qb_where[] = "`" . $k . "` = " . (is_numeric($v) ? $v : "'" . addslashes($v) . "'");
+				$this->qb_where[] = "`" . $k . "` = " . $this->_quote_val($v);
 			}
 		} else if ($value === NULL) {
 			$this->qb_where[] = $key;
@@ -40,10 +53,10 @@ abstract class CI_DB_query_builder extends CI_DB_driver {
 			if (preg_match('/([a-zA-Z0-9_\.]+)\s*(!=|<=|>=|<|>)/', $key, $m)) {
 				$col = $m[1];
 				$op = $m[2];
-				$v_escaped = is_numeric($value) ? $value : "'" . addslashes($value) . "'";
+				$v_escaped = $this->_quote_val($value);
 				$this->qb_where[] = $col . " " . $op . " " . $v_escaped;
 			} else {
-				$v_escaped = is_numeric($value) ? $value : "'" . addslashes($value) . "'";
+				$v_escaped = $this->_quote_val($value);
 				$this->qb_where[] = (strpos($key, '.') !== false ? $key : "`" . $key . "`") . " = " . $v_escaped;
 			}
 		}
@@ -51,7 +64,7 @@ abstract class CI_DB_query_builder extends CI_DB_driver {
 	}
 
 	public function like($field, $match = '', $side = 'both') {
-		$escaped = addslashes($match);
+		$escaped = $this->escape_str((string)$match, TRUE);
 		$term = ($side === 'before') ? "%$escaped" : (($side === 'after') ? "$escaped%" : "%$escaped%");
 		$col = (strpos($field, '.') !== false) ? $field : "`$field`";
 		$this->qb_where[] = "$col LIKE '$term'";
@@ -59,7 +72,7 @@ abstract class CI_DB_query_builder extends CI_DB_driver {
 	}
 
 	public function or_like($field, $match = '', $side = 'both') {
-		$escaped = addslashes($match);
+		$escaped = $this->escape_str((string)$match, TRUE);
 		$term = ($side === 'before') ? "%$escaped" : (($side === 'after') ? "$escaped%" : "%$escaped%");
 		$col = (strpos($field, '.') !== false) ? $field : "`$field`";
 		if (!empty($this->qb_where)) {
@@ -167,9 +180,9 @@ abstract class CI_DB_query_builder extends CI_DB_driver {
 		if ($set !== NULL) {
 			$keys = array_keys($set);
 			$vals = array_values($set);
-			$escaped_vals = array_map(function($v) {
-				if ($v === NULL) return "NULL";
-				return is_numeric($v) ? $v : "'" . addslashes($v) . "'";
+			$self = $this;
+			$escaped_vals = array_map(function($v) use ($self) {
+				return $self->_quote_val($v);
 			}, $vals);
 			$sql = "INSERT INTO `" . $table . "` (`" . implode('`, `', $keys) . "`) VALUES (" . implode(', ', $escaped_vals) . ")";
 			return $this->query($sql);
@@ -187,12 +200,7 @@ abstract class CI_DB_query_builder extends CI_DB_driver {
 		}
 		$set_clause = array();
 		foreach ($set as $k => $v) {
-			if ($v === NULL) {
-				$set_clause[] = "`" . $k . "` = NULL";
-			} else {
-				$v_escaped = is_numeric($v) ? $v : "'" . addslashes($v) . "'";
-				$set_clause[] = "`" . $k . "` = " . $v_escaped;
-			}
+			$set_clause[] = "`" . $k . "` = " . $this->_quote_val($v);
 		}
 		$sql = "UPDATE `" . $table . "` SET " . implode(', ', $set_clause);
 		if (!empty($this->qb_where)) {
@@ -238,6 +246,11 @@ abstract class CI_DB_query_builder extends CI_DB_driver {
 			}
 			return $str;
 		}
-		return addslashes($str);
+		$str = (string)$str;
+		$escaped = ($this->conn_id) ? mysqli_real_escape_string($this->conn_id, $str) : addslashes($str);
+		if ($like) {
+			$escaped = addcslashes($escaped, '%_');
+		}
+		return $escaped;
 	}
 }

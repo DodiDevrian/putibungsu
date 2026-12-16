@@ -1,10 +1,21 @@
 <?php
 defined('BASEPATH') OR exit('No direct script access allowed');
 
+#[\AllowDynamicProperties]
 class CI_Session {
 
 	public function __construct() {
-		if (session_status() === PHP_SESSION_NONE) {
+		if (!isset($_SESSION)) {
+			$_SESSION = array();
+		}
+		if (session_status() === PHP_SESSION_NONE && !is_cli() && !headers_sent()) {
+			$save_path = session_save_path();
+			if ($save_path !== '' && strpos($save_path, ';') === FALSE && (!is_dir($save_path) || !is_writable($save_path))) {
+				$fallback_tmp = sys_get_temp_dir();
+				if (is_dir($fallback_tmp) && is_writable($fallback_tmp)) {
+					@session_save_path($fallback_tmp);
+				}
+			}
 			@session_start();
 		}
 		$this->_age_flashdata();

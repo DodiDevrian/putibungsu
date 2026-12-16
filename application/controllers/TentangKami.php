@@ -14,9 +14,9 @@ class TentangKami extends CI_Controller {
     $data['about'] = $this->About_model->get_about_info();
 
     $this->load->view('layouts/header', $data);
-    $this->load->view('layouts/top_bar');
+    $this->load->view('layouts/top_bar', $data);
     $this->load->view('layouts/navbar', $data);
     $this->load->view('tentang/index', $data);
-    $this->load->view('layouts/footer');
+    $this->load->view('layouts/footer', $data);
   }
 }

@@ -39,7 +39,7 @@ if (!function_exists('url_title')) {
 			'\s+'                  => $separator,
 			'('.$q_separator.')+'  => $separator
 		);
-		$str = strip_tags($str);
+		$str = strip_tags((string)$str);
 		foreach ($trans as $key => $val) {
 			$str = preg_replace('#'.$key.'#i', $val, $str);
 		}

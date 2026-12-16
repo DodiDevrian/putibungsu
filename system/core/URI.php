@@ -1,6 +1,7 @@
 <?php
 defined('BASEPATH') OR exit('No direct script access allowed');
 
+#[\AllowDynamicProperties]
 class CI_URI {
 	public $keyval = array();
 	public $uri_string = '';
@@ -14,23 +15,39 @@ class CI_URI {
 
 	protected function _fetch_uri_string() {
 		if (is_cli() && isset($_SERVER['argv'][1])) {
-			$this->uri_string = trim($_SERVER['argv'][1], '/');
+			$this->uri_string = trim((string)$_SERVER['argv'][1], '/');
 			return;
 		}
 
-		$uri = isset($_SERVER['REQUEST_URI']) ? $_SERVER['REQUEST_URI'] : '';
-		$script = isset($_SERVER['SCRIPT_NAME']) ? $_SERVER['SCRIPT_NAME'] : '';
-		$path = parse_url($uri, PHP_URL_PATH);
+		$uri = isset($_SERVER['REQUEST_URI']) ? (string)$_SERVER['REQUEST_URI'] : '';
+		$script = isset($_SERVER['SCRIPT_NAME']) ? str_replace('\\', '/', (string)$_SERVER['SCRIPT_NAME']) : '';
+		$parsed_path = parse_url($uri, PHP_URL_PATH);
+		$path = is_string($parsed_path) ? rawurldecode($parsed_path) : '';
 
-		$base = dirname($script);
-		if ($base !== '/' && $base !== '\\' && strpos($path, $base) === 0) {
-			$path = substr($path, strlen($base));
+		// Strip full script path first (e.g. /index.php/fasilitas or /putibungsu/index.php/fasilitas)
+		if ($script !== '' && strpos($path, $script) === 0) {
+			$path = (string)substr($path, strlen($script));
+		} else {
+			$base = rtrim(str_replace('\\', '/', dirname($script)), '/');
+			if ($base !== '' && strpos($path, $base) === 0) {
+				$path = (string)substr($path, strlen($base));
+			}
 		}
 
-		$this->uri_string = trim($path, '/');
+		$trimmed = trim($path, '/');
+		if ($trimmed === 'index.php') {
+			$trimmed = '';
+		} elseif (strpos($trimmed, 'index.php/') === 0) {
+			$trimmed = trim((string)substr($trimmed, strlen('index.php/')), '/');
+		}
+
+		$this->uri_string = $trimmed;
 	}
 
 	protected function _explode_segments() {
+		if ($this->uri_string === '') {
+			return;
+		}
 		$segments = explode('/', $this->uri_string);
 		$i = 1;
 		foreach ($segments as $val) {

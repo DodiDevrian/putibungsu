@@ -1,6 +1,7 @@
 <?php
 defined('BASEPATH') OR exit('No direct script access allowed');
 
+#[\AllowDynamicProperties]
 class CI_Output {
 	public $final_output = '';
 	public $headers = array();
@@ -14,6 +15,11 @@ class CI_Output {
 
 	public function set_output($output) {
 		$this->final_output = $output;
+		return $this;
+	}
+
+	public function set_status_header($code = 200, $text = '') {
+		set_status_header($code, $text);
 		return $this;
 	}
 
@@ -35,8 +41,10 @@ class CI_Output {
 			$output = $this->final_output;
 		}
 
-		foreach ($this->headers as $header) {
-			header($header[0], $header[1]);
+		if (!is_cli() && !headers_sent()) {
+			foreach ($this->headers as $header) {
+				header($header[0], $header[1]);
+			}
 		}
 
 		echo $output;
